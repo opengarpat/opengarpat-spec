@@ -17,7 +17,7 @@ function typeOf(v) {
   return typeof v;
 }
 
-// --- JSON Schema subset: type, const, enum, pattern, minLength, minimum, required,
+// --- JSON Schema subset: type, const, enum, pattern, minLength, minimum, maximum, required,
 // properties, additionalProperties (schema), items, minItems, maxItems, $ref ---
 function checkSchema(v, s, where, errs) {
   if (s.$ref) {
@@ -37,6 +37,7 @@ function checkSchema(v, s, where, errs) {
     if (s.minLength != null && v.length < s.minLength) errs.push(where + ': too short');
   }
   if (typeof v === 'number' && s.minimum != null && v < s.minimum) errs.push(where + ': must be >= ' + s.minimum);
+  if (typeof v === 'number' && s.maximum != null && v > s.maximum) errs.push(where + ': must be <= ' + s.maximum);
   if (t === 'array') {
     if (s.minItems != null && v.length < s.minItems) errs.push(where + ': needs at least ' + s.minItems + ' items');
     if (s.maxItems != null && v.length > s.maxItems) errs.push(where + ': at most ' + s.maxItems + ' items');
@@ -91,6 +92,16 @@ function checkRules(doc, errs, warns) {
       if (Math.abs(a) < 1e-9) errs.push(w + ': outline has no area');
       else if (a < 0) warns.push(w + ': outline is clockwise (counter-clockwise is recommended)');
     }
+    // B-spline segments: control point and knot counts, knot order, no Bézier handles on the same segment
+    const checkSplines = (list, closed, where) => { list.forEach((n, i) => { const sp = n.spline; if (!sp) return; const ws = where + ' node ' + n.id + ' spline';
+      const last = i === list.length - 1; if (last && !closed) { errs.push(ws + ': the last node of an open line has no segment'); return; }
+      const nx = list[(i + 1) % list.length]; if (n.out) errs.push(ws + ': the node also has "out"'); if (nx && nx.in) errs.push(ws + ': the next node (' + nx.id + ') has "in"');
+      const total = (sp.points || []).length + 2, m = total - sp.degree - 1;
+      if (m < 0) errs.push(ws + ': needs at least ' + (sp.degree - 1) + ' interior control points for degree ' + sp.degree);
+      else if (sp.knots) { if (sp.knots.length !== m) errs.push(ws + ': needs ' + m + ' interior knots, found ' + sp.knots.length);
+        sp.knots.forEach((k, q) => { if (!(k > 0 && k < 1)) errs.push(ws + ': knot ' + k + ' is not strictly between 0 and 1'); if (q && k < sp.knots[q - 1]) errs.push(ws + ': knots are not in non-decreasing order'); }); }
+      if (sp.grade) Object.keys(sp.grade).forEach(sz => { if (sizes && !sizes.has(sz)) errs.push(ws + ' grade: size "' + sz + '" is not in size set "' + p.sizeSet + '"'); if (sp.grade[sz].length !== (sp.points || []).length) errs.push(ws + ' grade ' + sz + ': needs one offset per control point'); }); }); };
+    checkSplines(nodes, true, w);
     const checkGrade = (g, where) => { if (g && sizes) Object.keys(g).forEach(s => { if (!sizes.has(s)) errs.push(where + ': size "' + s + '" is not in size set "' + p.sizeSet + '"'); }); };
     nodes.forEach(n => { checkGrade(n.grade, w + ' node ' + n.id + ' grade'); checkGrade(n.gradeHandles, w + ' node ' + n.id + ' gradeHandles'); });
     // segments: known nodes, and together they cover the outline once, in order
@@ -132,7 +143,7 @@ function checkRules(doc, errs, warns) {
       need.forEach(k => { if (!(k in m)) errs.push(wm + ': type "' + m.type + '" needs "' + k + '"'); });
       if (m.lineStyle != null && m.type !== 'line' && m.type !== 'fold') errs.push(wm + ': "lineStyle" is only for types "line" and "fold"');
       checkGrade(m.grade, wm + ' grade');
-      if (m.nodes) { unique(m.nodes.map(n => n.id), 'node', wm, errs); m.nodes.forEach(n => checkGrade(n.grade, wm + ' node ' + n.id + ' grade')); }
+      if (m.nodes) { checkSplines(m.nodes, !!m.closed, wm); unique(m.nodes.map(n => n.id), 'node', wm, errs); m.nodes.forEach(n => checkGrade(n.grade, wm + ' node ' + n.id + ' grade')); }
     });
   });
 

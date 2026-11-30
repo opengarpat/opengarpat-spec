@@ -1,6 +1,6 @@
 # Conformance and the reference set
 
-Status: the tools exist and `examples/` holds 23 files: 22 single-feature
+Status: the tools exist and `examples/` holds 25 files: 24 single-feature
 files and one complete style. File 90 was written by hand for this set; it is
 not a production pattern.
 
@@ -41,6 +41,8 @@ recognise:
 | 20 | Square with an internal fold line |
 | 21 | Two pieces joined by a seam with ease (110 mm sewn to 100 mm) |
 | 22 | Square with four internal lines, one in each line style |
+| 23 | The curved side of file 03 written as a B-spline of degree 3 (same shape) |
+| 24 | Graded square with a B-spline side: three interior control points, one knot |
 | 90 | Complete style: T-shirt with front, back, sleeve and neckband, 4 sizes |
 | 91–99 | More complete styles (not written yet) |
 

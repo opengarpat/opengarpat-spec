@@ -13,7 +13,33 @@ function sizeSetOf(doc, piece) {
 function nodeAt(n, size) {
   const g = (n.grade && n.grade[size]) || [0, 0];
   const gh = (n.gradeHandles && n.gradeHandles[size]) || {};
-  return { x: n.x + g[0], y: n.y + g[1], in: gh.in || n.in || null, out: gh.out || n.out || null };
+  return { x: n.x + g[0], y: n.y + g[1], in: gh.in || n.in || null, out: gh.out || n.out || null, spline: n.spline || null, bx: n.x, by: n.y };
+}
+
+// interior control points of a B-spline segment in one size (A, B: nodeAt results of the end nodes)
+function splinePoints(sp, size, A, B) {
+  const g = sp.grade && sp.grade[size];
+  if (g) return sp.points.map((q, i) => ({ x: q[0] + (g[i] ? g[i][0] : 0), y: q[1] + (g[i] ? g[i][1] : 0) }));
+  // similarity transform taking the base chord (A.bx,A.by)->(B.bx,B.by) to the chord in this size
+  const ux = B.bx - A.bx, uy = B.by - A.by, vx = B.x - A.x, vy = B.y - A.y, L = ux * ux + uy * uy;
+  if (L < 1e-18) return sp.points.map(q => ({ x: q[0] + (A.x - A.bx), y: q[1] + (A.y - A.by) }));
+  const a = (ux * vx + uy * vy) / L, b = (ux * vy - uy * vx) / L; // complex ratio v/u
+  return sp.points.map(q => { const dx = q[0] - A.bx, dy = q[1] - A.by; return { x: A.x + a * dx - b * dy, y: A.y + b * dx + a * dy }; });
+}
+
+// point of a clamped B-spline (control points P, degree g, interior knots) at parameter t in [0, 1] — de Boor
+function splineAt(P, g, knots, t) {
+  const n = P.length, m = n - g - 1;
+  const inner = knots && knots.length === m ? knots : Array.from({ length: Math.max(0, m) }, (_, k) => (k + 1) / (m + 1));
+  const U = []; for (let i = 0; i <= g; i++) U.push(0); inner.forEach(v => U.push(v)); for (let i = 0; i <= g; i++) U.push(1);
+  if (t >= 1) return { x: P[n - 1].x, y: P[n - 1].y };
+  let k = g; while (k < n - 1 && t >= U[k + 1]) k++;
+  const d = []; for (let j = 0; j <= g; j++) d.push({ x: P[j + k - g].x, y: P[j + k - g].y });
+  for (let r = 1; r <= g; r++) for (let j = g; j >= r; j--) {
+    const i = j + k - g, den = U[i + g - r + 1] - U[i], a = den ? (t - U[i]) / den : 0;
+    d[j] = { x: (1 - a) * d[j - 1].x + a * d[j].x, y: (1 - a) * d[j - 1].y + a * d[j].y };
+  }
+  return d[g];
 }
 
 // Flattens a path. Returns { pts: [{x, y}], start: [index in pts of each node], closed, len: cumulative length at each pt, total }
@@ -25,7 +51,11 @@ function flatten(nodes, size, closed) {
     const A = N[i], B = N[(i + 1) % N.length];
     start.push(pts.length);
     pts.push({ x: A.x, y: A.y });
-    if (A.out || B.in) {
+    if (A.spline) {
+      const P = [{ x: A.x, y: A.y }].concat(splinePoints(A.spline, size, A, B), [{ x: B.x, y: B.y }]);
+      const steps = CURVE_STEPS * Math.max(1, P.length - A.spline.degree);
+      for (let k = 1; k < steps; k++) pts.push(splineAt(P, A.spline.degree, A.spline.knots, k / steps));
+    } else if (A.out || B.in) {
       const c1 = { x: A.x + (A.out ? A.out[0] : 0), y: A.y + (A.out ? A.out[1] : 0) };
       const c2 = { x: B.x + (B.in ? B.in[0] : 0), y: B.y + (B.in ? B.in[1] : 0) };
       for (let k = 1; k < CURVE_STEPS; k++) {
@@ -148,4 +178,4 @@ function intervalOfIndex(flat, index) {
   return i;
 }
 
-module.exports = { sizeSetOf, nodeAt, flatten, lengthForward, pointAtLength, nearestOnPath, pathDeviation, signedArea, centroid, notchPoint, segmentsOf, segmentOfInterval, intervalOfIndex };
+module.exports = { splinePoints, splineAt, sizeSetOf, nodeAt, flatten, lengthForward, pointAtLength, nearestOnPath, pathDeviation, signedArea, centroid, notchPoint, segmentsOf, segmentOfInterval, intervalOfIndex };

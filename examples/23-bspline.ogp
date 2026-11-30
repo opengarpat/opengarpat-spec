@@ -1,0 +1,26 @@
+{
+  "opengarpat": "0.1",
+  "unit": "mm",
+  "style": {
+    "name": "23 Square with one curved side written as a B-spline of degree 3 (same shape as file 03)"
+  },
+  "sizeSets": [
+    { "id": "main", "sizes": [ "M" ], "base": "M" }
+  ],
+  "pieces": [
+    {
+      "id": "p1",
+      "name": "SQUARE",
+      "sizeSet": "main",
+      "quantity": 1,
+      "outline": {
+        "nodes": [
+          { "id": "n1", "x": 0, "y": 0, "spline": { "degree": 3, "points": [ [ 30, -20 ], [ 70, -20 ] ] } },
+          { "id": "n2", "x": 100, "y": 0 },
+          { "id": "n3", "x": 100, "y": 100 },
+          { "id": "n4", "x": 0, "y": 100 }
+        ]
+      }
+    }
+  ]
+}

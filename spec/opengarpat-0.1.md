@@ -106,7 +106,13 @@ The outline is one closed path:
 
 - `nodes` has at least 3 nodes. The path runs from each node to the next and
   from the last node back to the first.
-- Nodes SHOULD be listed **counter-clockwise**.
+- Nodes SHOULD be listed **counter-clockwise** (with y upward). Everything that
+  refers to "the direction of the outline" (notch distances, segments, seams)
+  follows the order of the nodes.
+- A writer converting from a source whose points run **clockwise** reverses the
+  order of the nodes, swaps `in` and `out` of each node, reverses the control
+  points and knots of each spline, and changes the sign of every distance
+  measured along the outline.
 - The outline MUST NOT cross itself.
 
 ### 8.2 Nodes
@@ -117,6 +123,7 @@ The outline is one closed path:
 | `x`, `y` | number | yes | Position in the base size |
 | `out` | [number, number] | no | Control point leaving this node, **relative to the node** |
 | `in` | [number, number] | no | Control point arriving at this node, **relative to the node** |
+| `spline` | object | no | Makes the segment leaving this node a B-spline curve (8.2.1) |
 | `corner` | boolean | no | `true`: the node is a corner even if the handles are aligned (default: a node is a corner unless it has both `in` and `out`) |
 | `grade` | object | no | Movement of the node per size (8.5) |
 
@@ -126,8 +133,50 @@ The segment from node A to the next node B is:
 - a **cubic Bézier curve** otherwise, with control points `A + A.out` and
   `B + B.in`. A missing handle counts as `[0, 0]`.
 
-Other curve types (arcs, splines) MUST be converted to cubic Bézier by the
-writer.
+- a **B-spline curve** when A has `spline` (8.2.1). A then MUST NOT have `out`
+  and B MUST NOT have `in`.
+
+Other curve types (arcs, conics, rational splines) MUST be converted by the
+writer to one of the forms above.
+
+#### 8.2.1 B-spline segments
+
+Some CAD systems store curves as B-splines. They can be written as they are,
+without conversion:
+
+```json
+{ "id": "n1", "x": 0, "y": 0,
+  "spline": { "degree": 3, "points": [[20, -15], [50, -25], [80, -15]], "knots": [0.5] } }
+```
+
+The segment from this node A to the next node B is a non-rational B-spline,
+**clamped** at both ends (it starts exactly at A and ends exactly at B).
+
+| Member | Type | Required | Meaning |
+|---|---|---|---|
+| `degree` | integer, 2 or 3 | yes | Degree of the curve |
+| `points` | array of [x, y] | yes | Interior control points, in **absolute piece coordinates**, in order from A to B. The full control polygon is A, `points`…, B |
+| `knots` | array of number | no | Interior knots, each strictly between 0 and 1, in non-decreasing order |
+| `grade` | object | no | Offsets of the interior control points per size (below) |
+
+- With `n` control points in total (`points` plus the two end nodes), `n` MUST
+  be at least `degree + 1`, and the number of interior knots is
+  `n − degree − 1`. The full knot vector is `degree + 1` zeros, the interior
+  knots, and `degree + 1` ones.
+- When `knots` is omitted the interior knots are uniform: `k / (m + 1)` for
+  `k = 1 … m`, with `m = n − degree − 1`.
+- A spline with no interior knot (`n = degree + 1`) is a single Bézier curve
+  of that degree.
+- Curves of degree higher than 3 MUST be converted by the writer.
+- **Grading.** The end nodes move by their own `grade`. The interior control
+  points of size `s` are, when `spline.grade[s]` is present, the base points
+  plus the offsets listed there (one `[dx, dy]` per point). Otherwise they
+  follow the end nodes by the similarity transform (translation, rotation and
+  uniform scale) that takes the base positions of A and B to their positions
+  in size `s`. If A and B coincide in the base size, the points move by A's
+  offset.
+- A reader that only draws cubic Béziers can convert a clamped B-spline of
+  degree 2 or 3 exactly, by knot insertion.
 
 ### 8.3 Segments, seam allowance and hems
 

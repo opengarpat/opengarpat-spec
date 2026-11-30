@@ -1,0 +1,26 @@
+{
+  "opengarpat": "0.1",
+  "unit": "mm",
+  "style": {
+    "name": "24 Graded square with a B-spline side: degree 3, three interior control points, one knot at 0.5"
+  },
+  "sizeSets": [
+    { "id": "main", "sizes": [ "S", "M", "L" ], "base": "M" }
+  ],
+  "pieces": [
+    {
+      "id": "p1",
+      "name": "SQUARE",
+      "sizeSet": "main",
+      "quantity": 1,
+      "outline": {
+        "nodes": [
+          { "id": "n1", "x": 0, "y": 0, "spline": { "degree": 3, "points": [ [ 20, -15 ], [ 50, -25 ], [ 80, -15 ] ], "knots": [ 0.5 ] } },
+          { "id": "n2", "x": 100, "y": 0, "grade": { "S": [ -10, 0 ], "L": [ 10, 0 ] } },
+          { "id": "n3", "x": 100, "y": 100, "grade": { "S": [ -10, 0 ], "L": [ 10, 0 ] } },
+          { "id": "n4", "x": 0, "y": 100 }
+        ]
+      }
+    }
+  ]
+}
