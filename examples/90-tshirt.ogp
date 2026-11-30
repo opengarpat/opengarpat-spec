@@ -1,0 +1,180 @@
+{
+  "opengarpat": "0.1",
+  "unit": "mm",
+  "style": {
+    "name": "90 T-shirt: front, back, sleeve and neckband",
+    "description": "Complete style combining grading, curves, segments, hems, notches, marks and seams. Front and back are half pieces cut on the fold."
+  },
+  "sizeSets": [
+    { "id": "body", "name": "Body", "sizes": [ "S", "M", "L", "XL" ], "base": "M" }
+  ],
+  "materials": [
+    { "id": "jersey", "name": "Cotton jersey", "color": "#4a7bd0" },
+    { "id": "rib", "name": "Rib 1x1", "color": "#2f4f8f" }
+  ],
+  "pieces": [
+    {
+      "id": "front",
+      "name": "FRONT",
+      "sizeSet": "body",
+      "material": "jersey",
+      "quantity": 1,
+      "rotations": [0, 180],
+      "grain": {
+        "from": [120, 150],
+        "to": [120, 450]
+      },
+      "outline": {
+        "nodes": [
+          { "id": "n1", "x": 0, "y": 0 },
+          { "id": "n2", "x": 250, "y": 0, "grade": { "S": [ -10, 0 ], "L": [ 10, 0 ], "XL": [ 20, 0 ] } },
+          { "id": "n3", "x": 250, "y": 420, "out": [ -45, 25 ], "grade": { "S": [ -10, -5 ], "L": [ 10, 5 ], "XL": [ 20, 10 ] } },
+          { "id": "n4", "x": 190, "y": 640, "in": [ -18, -95 ], "grade": { "S": [ -6, -8 ], "L": [ 6, 8 ], "XL": [ 12, 16 ] } },
+          { "id": "n5", "x": 80, "y": 670, "out": [ -10, -70 ], "grade": { "S": [ -2, -8 ], "L": [ 2, 8 ], "XL": [ 4, 16 ] } },
+          { "id": "n6", "x": 0, "y": 580, "in": [ 55, 0 ], "grade": { "S": [ 0, -7 ], "L": [ 0, 7 ], "XL": [ 0, 14 ] } }
+        ]
+      },
+      "seamAllowance": {
+        "default": 10
+      },
+      "segments": [
+        { "id": "hem", "name": "hem", "from": "n1", "to": "n2", "kind": "hem", "allowance": 20, "folds": 1, "corner": "mirror" },
+        { "id": "side", "name": "side seam", "from": "n2", "to": "n3", "allowance": 10 },
+        { "id": "armhole", "name": "armhole", "from": "n3", "to": "n4", "allowance": 10 },
+        { "id": "shoulder", "name": "shoulder", "from": "n4", "to": "n5", "allowance": 10 },
+        { "id": "neck", "name": "neckline", "from": "n5", "to": "n6", "allowance": 7 },
+        { "id": "centre", "name": "centre", "from": "n6", "to": "n1", "kind": "fold" }
+      ],
+      "notches": [
+        { "id": "arm", "at": { "node": "n3", "distance": 80 } }
+      ],
+      "internals": [
+        { "id": "lbl", "type": "text", "x": 60, "y": 300, "text": "FRONT", "height": 12 }
+      ]
+    },
+    {
+      "id": "back",
+      "name": "BACK",
+      "sizeSet": "body",
+      "material": "jersey",
+      "quantity": 1,
+      "rotations": [0, 180],
+      "grain": {
+        "from": [120, 150],
+        "to": [120, 450]
+      },
+      "outline": {
+        "nodes": [
+          { "id": "n1", "x": 0, "y": 0 },
+          { "id": "n2", "x": 250, "y": 0, "grade": { "S": [ -10, 0 ], "L": [ 10, 0 ], "XL": [ 20, 0 ] } },
+          { "id": "n3", "x": 250, "y": 420, "out": [ -45, 25 ], "grade": { "S": [ -10, -5 ], "L": [ 10, 5 ], "XL": [ 20, 10 ] } },
+          { "id": "n4", "x": 190, "y": 640, "in": [ -18, -95 ], "grade": { "S": [ -6, -8 ], "L": [ 6, 8 ], "XL": [ 12, 16 ] } },
+          { "id": "n5", "x": 80, "y": 670, "out": [ -25, -18 ], "grade": { "S": [ -2, -8 ], "L": [ 2, 8 ], "XL": [ 4, 16 ] } },
+          { "id": "n6", "x": 0, "y": 650, "in": [ 45, 0 ], "grade": { "S": [ 0, -7 ], "L": [ 0, 7 ], "XL": [ 0, 14 ] } }
+        ]
+      },
+      "seamAllowance": {
+        "default": 10
+      },
+      "segments": [
+        { "id": "hem", "name": "hem", "from": "n1", "to": "n2", "kind": "hem", "allowance": 20, "folds": 1, "corner": "mirror" },
+        { "id": "side", "name": "side seam", "from": "n2", "to": "n3", "allowance": 10 },
+        { "id": "armhole", "name": "armhole", "from": "n3", "to": "n4", "allowance": 10 },
+        { "id": "shoulder", "name": "shoulder", "from": "n4", "to": "n5", "allowance": 10 },
+        { "id": "neck", "name": "neckline", "from": "n5", "to": "n6", "allowance": 7 },
+        { "id": "centre", "name": "centre", "from": "n6", "to": "n1", "kind": "fold" }
+      ],
+      "notches": [
+        { "id": "arm1", "at": { "node": "n3", "distance": 80 } },
+        { "id": "arm2", "at": { "node": "n3", "distance": 92 } }
+      ],
+      "internals": [
+        { "id": "lbl", "type": "text", "x": 60, "y": 300, "text": "BACK", "height": 12 },
+        { "id": "label", "type": "drill", "x": 0, "y": 630, "diameter": 2, "grade": { "S": [ 0, -7 ], "L": [ 0, 7 ], "XL": [ 0, 14 ] } }
+      ]
+    },
+    {
+      "id": "sleeve",
+      "name": "SLEEVE",
+      "sizeSet": "body",
+      "material": "jersey",
+      "quantity": 1,
+      "pair": true,
+      "rotations": [0, 180],
+      "grain": {
+        "from": [210, 30],
+        "to": [210, 200]
+      },
+      "outline": {
+        "nodes": [
+          { "id": "s1", "x": 40, "y": 0, "grade": { "S": [ 4, 0 ], "L": [ -4, 0 ], "XL": [ -8, 0 ] } },
+          { "id": "s2", "x": 380, "y": 0, "grade": { "S": [ -4, 0 ], "L": [ 4, 0 ], "XL": [ 8, 0 ] } },
+          { "id": "s3", "x": 420, "y": 120, "out": [ -60, 10 ], "grade": { "S": [ -4, -1 ], "L": [ 4, 1 ], "XL": [ 8, 2 ] } },
+          { "id": "s4", "x": 210, "y": 250, "in": [ 90, 0 ], "out": [ -90, 0 ], "grade": { "S": [ 0, -3 ], "L": [ 0, 3 ], "XL": [ 0, 6 ] } },
+          { "id": "s5", "x": 0, "y": 120, "in": [ 60, 10 ], "grade": { "S": [ 4, -1 ], "L": [ -4, 1 ], "XL": [ -8, 2 ] } }
+        ]
+      },
+      "seamAllowance": {
+        "default": 10
+      },
+      "segments": [
+        { "id": "hem", "name": "hem", "from": "s1", "to": "s2", "kind": "hem", "allowance": 20, "folds": 1, "corner": "mirror" },
+        { "id": "under1", "name": "underarm", "from": "s2", "to": "s3" },
+        { "id": "capfront", "name": "cap, front", "from": "s3", "to": "s4" },
+        { "id": "capback", "name": "cap, back", "from": "s4", "to": "s5" },
+        { "id": "under2", "name": "underarm", "from": "s5", "to": "s1" }
+      ],
+      "notches": [
+        { "id": "top", "at": { "node": "s4", "distance": 0 } },
+        { "id": "front", "at": { "node": "s3", "distance": 80 } },
+        { "id": "back1", "at": { "node": "s5", "distance": -80 } },
+        { "id": "back2", "at": { "node": "s5", "distance": -92 } }
+      ]
+    },
+    {
+      "id": "neckband",
+      "name": "NECKBAND",
+      "sizeSet": "body",
+      "material": "rib",
+      "quantity": 1,
+      "rotations": [
+        0
+      ],
+      "grain": {
+        "from": [190, 10],
+        "to": [190, 30]
+      },
+      "outline": {
+        "nodes": [
+          { "id": "n1", "x": 0, "y": 0 },
+          { "id": "n2", "x": 380, "y": 0, "grade": { "S": [ -7, 0 ], "L": [ 7, 0 ], "XL": [ 14, 0 ] } },
+          { "id": "n3", "x": 380, "y": 40, "grade": { "S": [ -7, 0 ], "L": [ 7, 0 ], "XL": [ 14, 0 ] } },
+          { "id": "n4", "x": 0, "y": 40 }
+        ]
+      },
+      "seamAllowance": {
+        "default": 7
+      },
+      "segments": [
+        { "id": "edge1", "from": "n1", "to": "n2" },
+        { "id": "end1", "from": "n2", "to": "n3" },
+        { "id": "edge2", "from": "n3", "to": "n4" },
+        { "id": "end2", "from": "n4", "to": "n1" }
+      ],
+      "internals": [
+        { "id": "f1", "type": "fold", "from": [ 0, 20 ], "to": [ 380, 20 ] }
+      ],
+      "notches": [
+        { "id": "half", "at": { "node": "n1", "toNode": "n2", "distance": 190, "mode": "proportional" } }
+      ]
+    }
+  ],
+  "seams": [
+    { "id": "shoulder", "a": { "piece": "front", "segment": "shoulder" }, "b": { "piece": "back", "segment": "shoulder" }, "type": "overlock" },
+    { "id": "side", "a": { "piece": "front", "segment": "side" }, "b": { "piece": "back", "segment": "side" }, "type": "overlock" },
+    { "id": "armFront", "a": { "piece": "front", "segment": "armhole" }, "b": { "piece": "sleeve", "segment": "capfront" }, "type": "overlock" },
+    { "id": "armBack", "a": { "piece": "back", "segment": "armhole" }, "b": { "piece": "sleeve", "segment": "capback", "reversed": true }, "type": "overlock" },
+    { "id": "underarm", "a": { "piece": "sleeve", "segment": "under1" }, "b": { "piece": "sleeve", "segment": "under2", "reversed": true }, "type": "overlock" },
+    { "id": "bandEnds", "a": { "piece": "neckband", "segment": "end1" }, "b": { "piece": "neckband", "segment": "end2", "reversed": true }, "type": "plain" }
+  ]
+}

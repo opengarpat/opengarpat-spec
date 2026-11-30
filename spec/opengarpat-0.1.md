@@ -261,7 +261,7 @@ Each entry of `internals` has an `id`, unique inside the piece, and a `type`:
 | `"button"` | `x`, `y`, `diameter` | Button position |
 | `"buttonhole"` | `x`, `y`, `length`, `angle`? | Buttonhole, centred on x, y |
 | `"line"` | `nodes`, `closed`?, `purpose`? | Internal line, same node rules as 8.2 |
-| `"fold"` | `from`, `to` | Fold line; the piece is cut on the fold of the fabric |
+| `"fold"` | `from`, `to` | Fold line inside the piece: the fabric is folded along it when the garment is made. For an edge placed on the fold of the fabric when cutting, use a segment of kind `"fold"` (8.3) |
 | `"text"` | `x`, `y`, `text`, `height`?, `angle`? | Annotation |
 
 - `purpose` of a `"line"` is one of `"sew"`, `"cut"`, `"mark"` (default),

@@ -1,0 +1,29 @@
+{
+  "opengarpat": "0.1",
+  "unit": "mm",
+  "style": {
+    "name": "19 Square with a closed internal sewing line: a 40 x 40 pocket with a curved bottom"
+  },
+  "sizeSets": [
+    { "id": "main", "sizes": [ "M" ], "base": "M" }
+  ],
+  "pieces": [
+    {
+      "id": "p1",
+      "name": "SQUARE",
+      "sizeSet": "main",
+      "quantity": 1,
+      "outline": {
+        "nodes": [
+          { "id": "n1", "x": 0, "y": 0 },
+          { "id": "n2", "x": 100, "y": 0 },
+          { "id": "n3", "x": 100, "y": 100 },
+          { "id": "n4", "x": 0, "y": 100 }
+        ]
+      },
+      "internals": [
+        { "id": "pk1", "type": "line", "purpose": "sew", "closed": true, "nodes": [ { "id": "a", "x": 30, "y": 30, "out": [ 10, -12 ] }, { "id": "b", "x": 70, "y": 30, "in": [ -10, -12 ] }, { "id": "c", "x": 70, "y": 70 }, { "id": "d", "x": 30, "y": 70 } ] }
+      ]
+    }
+  ]
+}

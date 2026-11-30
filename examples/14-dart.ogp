@@ -1,0 +1,29 @@
+{
+  "opengarpat": "0.1",
+  "unit": "mm",
+  "style": {
+    "name": "14 Square with a dart on the bottom edge: 20 mm wide, 60 mm long"
+  },
+  "sizeSets": [
+    { "id": "main", "sizes": [ "M" ], "base": "M" }
+  ],
+  "pieces": [
+    {
+      "id": "p1",
+      "name": "SQUARE",
+      "sizeSet": "main",
+      "quantity": 1,
+      "outline": {
+        "nodes": [
+          { "id": "n1", "x": 0, "y": 0 },
+          { "id": "n2", "x": 100, "y": 0 },
+          { "id": "n3", "x": 100, "y": 100 },
+          { "id": "n4", "x": 0, "y": 100 }
+        ]
+      },
+      "internals": [
+        { "id": "dt1", "type": "line", "purpose": "dart", "nodes": [ { "id": "a", "x": 40, "y": 0 }, { "id": "b", "x": 50, "y": 60 }, { "id": "c", "x": 60, "y": 0 } ] }
+      ]
+    }
+  ]
+}

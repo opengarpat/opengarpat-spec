@@ -1,0 +1,33 @@
+{
+  "opengarpat": "0.1",
+  "unit": "mm",
+  "style": {
+    "name": "16 Asymmetric piece cut as a mirrored pair, may be laid at 0 or 180 degrees"
+  },
+  "sizeSets": [
+    { "id": "main", "sizes": [ "M" ], "base": "M" }
+  ],
+  "pieces": [
+    {
+      "id": "p1",
+      "name": "PANEL",
+      "sizeSet": "main",
+      "quantity": 1,
+      "outline": {
+        "nodes": [
+          { "id": "n1", "x": 0, "y": 0 },
+          { "id": "n2", "x": 100, "y": 0 },
+          { "id": "n3", "x": 80, "y": 100 },
+          { "id": "n4", "x": 0, "y": 100 }
+        ]
+      },
+      "pair": true,
+      "flipAllowed": false,
+      "rotations": [0, 180],
+      "grain": {
+        "from": [40, 20],
+        "to": [40, 80]
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "opengarpat": "0.1",
+  "unit": "mm",
+  "style": {
+    "name": "17 Graded square: the button and the internal line move with the sizes"
+  },
+  "sizeSets": [
+    { "id": "main", "sizes": [ "S", "M", "L" ], "base": "M" }
+  ],
+  "pieces": [
+    {
+      "id": "p1",
+      "name": "SQUARE",
+      "sizeSet": "main",
+      "quantity": 1,
+      "outline": {
+        "nodes": [
+          { "id": "n1", "x": 0, "y": 0 },
+          { "id": "n2", "x": 100, "y": 0, "grade": { "S": [ -10, 0 ], "L": [ 10, 0 ] } },
+          { "id": "n3", "x": 100, "y": 100, "grade": { "S": [ -10, 0 ], "L": [ 10, 0 ] } },
+          { "id": "n4", "x": 0, "y": 100 }
+        ]
+      },
+      "internals": [
+        { "id": "b1", "type": "button", "x": 50, "y": 50, "diameter": 15, "grade": { "S": [ -5, 0 ], "L": [ 5, 0 ] } },
+        {
+          "id": "l1",
+          "type": "line",
+          "purpose": "mark",
+          "nodes": [
+            { "id": "a", "x": 20, "y": 80 },
+            { "id": "b", "x": 80, "y": 80, "grade": { "S": [ -10, 0 ], "L": [ 10, 0 ] } }
+          ]
+        }
+      ]
+    }
+  ]
+}

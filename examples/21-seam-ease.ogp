@@ -1,0 +1,41 @@
+{
+  "opengarpat": "0.1",
+  "unit": "mm",
+  "style": {
+    "name": "21 Seam with ease: a 110 mm edge sewn to a 100 mm edge, stated by nodes"
+  },
+  "sizeSets": [
+    { "id": "main", "sizes": [ "M" ], "base": "M" }
+  ],
+  "pieces": [
+    {
+      "id": "a",
+      "name": "LONG",
+      "sizeSet": "main",
+      "outline": {
+        "nodes": [
+          { "id": "n1", "x": 0, "y": 0 },
+          { "id": "n2", "x": 110, "y": 0 },
+          { "id": "n3", "x": 110, "y": 50 },
+          { "id": "n4", "x": 0, "y": 50 }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "name": "SHORT",
+      "sizeSet": "main",
+      "outline": {
+        "nodes": [
+          { "id": "n1", "x": 0, "y": 0 },
+          { "id": "n2", "x": 100, "y": 0 },
+          { "id": "n3", "x": 100, "y": 50 },
+          { "id": "n4", "x": 0, "y": 50 }
+        ]
+      }
+    }
+  ],
+  "seams": [
+    { "id": "s1", "a": { "piece": "a", "from": "n3", "to": "n4" }, "b": { "piece": "b", "from": "n1", "to": "n2", "reversed": true }, "type": "gathered" }
+  ]
+}
