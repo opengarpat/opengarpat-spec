@@ -22,8 +22,8 @@
         ]
       },
       "segments": [
-        { "id": "bottom", "name": "hem", "from": "n1", "to": "n2", "kind": "hem", "allowance": 15, "folds": 2, "corner": "mirror" },
-        { "id": "right", "name": "side seam", "from": "n2", "to": "n3", "kind": "seam", "allowance": 10, "corner": "square" },
+        { "id": "bottom", "name": "hem", "from": "n1", "to": "n2", "kind": "hem", "allowance": 15, "folds": 2, "cornerStart": "mirror", "cornerEnd": "mirror" },
+        { "id": "right", "name": "side seam", "from": "n2", "to": "n3", "kind": "seam", "allowance": 10, "cornerEnd": "square" },
         { "id": "top", "name": "neck", "from": "n3", "to": "n4", "kind": "raw" },
         { "id": "left", "name": "centre front", "from": "n4", "to": "n1", "kind": "fold" }
       ]

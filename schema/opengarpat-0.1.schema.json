@@ -528,7 +528,10 @@
           "type": "integer",
           "minimum": 1
         },
-        "corner": {
+        "extensions": {
+          "type": "object"
+        },
+        "cornerStart": {
           "enum": [
             "sharp",
             "bevel",
@@ -536,8 +539,13 @@
             "mirror"
           ]
         },
-        "extensions": {
-          "type": "object"
+        "cornerEnd": {
+          "enum": [
+            "sharp",
+            "bevel",
+            "square",
+            "mirror"
+          ]
         }
       }
     },

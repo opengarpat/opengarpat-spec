@@ -76,7 +76,8 @@ node tools/compare.js reference.ogp candidate.ogp
 
 The comparator reports every difference between a candidate file (for example
 the output of a converter) and a reference file, with the deviation in
-millimetres. Ids, the position of each piece and the number of nodes are free;
+millimetres. Ids, the position of each piece, the number of nodes and their
+direction (clockwise or not) are free;
 shapes, sizes, marks, segments and seams must match within 0.01 mm.
 
 ## License

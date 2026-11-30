@@ -86,8 +86,9 @@ It accepts differences that do not change the pattern:
 
 - ids of pieces, nodes, notches and marks;
 - where each piece sits (each piece has its own coordinate system);
-- how many nodes describe the outline and which node comes first, as long as
-  the shape is the same in every size.
+- how many nodes describe the outline, which node comes first and whether they
+  run clockwise or counter-clockwise, as long as the shape is the same in
+  every size. Keep the order of the source file; do not reverse it.
 
 It does not accept:
 

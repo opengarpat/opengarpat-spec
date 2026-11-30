@@ -155,7 +155,7 @@ function segmentsOf(piece) {
       id: g.id, from: g.from, to: g.to, kind,
       allowance: (kind === 'fold' || kind === 'raw') ? 0 : (g.allowance != null ? g.allowance : def),
       folds: kind === 'hem' ? (g.folds || 1) : 1,
-      corner: g.corner || 'sharp',
+      cornerStart: g.cornerStart || 'sharp', cornerEnd: g.cornerEnd || 'sharp',
     };
   });
 }

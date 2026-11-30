@@ -38,7 +38,7 @@
         "default": 10
       },
       "segments": [
-        { "id": "hem", "name": "hem", "from": "n1", "to": "n2", "kind": "hem", "allowance": 20, "folds": 1, "corner": "mirror" },
+        { "id": "hem", "name": "hem", "from": "n1", "to": "n2", "kind": "hem", "allowance": 20, "folds": 1, "cornerStart": "mirror", "cornerEnd": "mirror" },
         { "id": "side", "name": "side seam", "from": "n2", "to": "n3", "allowance": 10 },
         { "id": "armhole", "name": "armhole", "from": "n3", "to": "n4", "allowance": 10 },
         { "id": "shoulder", "name": "shoulder", "from": "n4", "to": "n5", "allowance": 10 },
@@ -77,7 +77,7 @@
         "default": 10
       },
       "segments": [
-        { "id": "hem", "name": "hem", "from": "n1", "to": "n2", "kind": "hem", "allowance": 20, "folds": 1, "corner": "mirror" },
+        { "id": "hem", "name": "hem", "from": "n1", "to": "n2", "kind": "hem", "allowance": 20, "folds": 1, "cornerStart": "mirror", "cornerEnd": "mirror" },
         { "id": "side", "name": "side seam", "from": "n2", "to": "n3", "allowance": 10 },
         { "id": "armhole", "name": "armhole", "from": "n3", "to": "n4", "allowance": 10 },
         { "id": "shoulder", "name": "shoulder", "from": "n4", "to": "n5", "allowance": 10 },
@@ -118,7 +118,7 @@
         "default": 10
       },
       "segments": [
-        { "id": "hem", "name": "hem", "from": "s1", "to": "s2", "kind": "hem", "allowance": 20, "folds": 1, "corner": "mirror" },
+        { "id": "hem", "name": "hem", "from": "s1", "to": "s2", "kind": "hem", "allowance": 20, "folds": 1, "cornerStart": "mirror", "cornerEnd": "mirror" },
         { "id": "under1", "name": "underarm", "from": "s2", "to": "s3" },
         { "id": "capfront", "name": "cap, front", "from": "s3", "to": "s4" },
         { "id": "capback", "name": "cap, back", "from": "s4", "to": "s5" },

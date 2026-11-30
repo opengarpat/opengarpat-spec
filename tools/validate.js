@@ -90,7 +90,6 @@ function checkRules(doc, errs, warns) {
     if (nodes.length >= 3) {
       const a = area(nodes);
       if (Math.abs(a) < 1e-9) errs.push(w + ': outline has no area');
-      else if (a < 0) warns.push(w + ': outline is clockwise (counter-clockwise is recommended)');
     }
     // B-spline segments: control point and knot counts, knot order, no Bézier handles on the same segment
     const checkSplines = (list, closed, where) => { list.forEach((n, i) => { const sp = n.spline; if (!sp) return; const ws = where + ' node ' + n.id + ' spline';

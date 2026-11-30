@@ -12,7 +12,7 @@
 //   candidate is shifted so the base-size outlines share the same centroid.
 //   Rotation and mirroring are NOT forgiven;
 // - the outline is compared as a shape, in every size, so the number of nodes,
-//   the starting node and the kind of curve used do not matter;
+//   the starting node, the direction (clockwise or not) and the kind of curve do not matter;
 // - notches, internal marks, segments and seams are compared by where they are.
 'use strict';
 const fs = require('fs');
@@ -54,8 +54,6 @@ function compare(ref, cand, tol) {
     const shift = { x: rc.x - cc.x, y: rc.y - cc.y }; // added to candidate coordinates
     const mv = p => ({ x: p.x + shift.x, y: p.y + shift.y });
     ctx[P] = { rp, cp, rs, cs, rFlat, cFlat, mv };
-    if (Math.sign(G.signedArea(rFlat(rs.base))) !== Math.sign(G.signedArea(cFlat(cs.base)))) add(P, 'outline direction', false, 'reference and candidate run in opposite directions');
-
     // outline, every size of the reference
     for (const s of rs.sizes) {
       if (!cs.sizes.includes(s)) { add(P, 'outline size ' + s, false, 'size missing in the candidate'); continue; }
@@ -138,11 +136,17 @@ function compare(ref, cand, tol) {
       eq(P, label + ' kind', g.kind, c.kind);
       near(P, label + ' allowance', g.allowance, c.allowance);
       eq(P, label + ' folds', g.folds, c.folds);
-      if ((rp.segments || []).length > 1) {
-        const end = { x: rB.pts[rB.start[b]].x, y: rB.pts[rB.start[b]].y };
-        const endSeg = cSegs.find(x => { const n = cNodes.find(k => k.id === x.to); if (!n) return false; const q = mv(G.nodeAt(n, cs.base)); return Math.hypot(q.x - end.x, q.y - end.y) <= Math.max(tol, 0.01); });
-        if (!endSeg) add(P, label + ' end', false, 'no segment ends at this point in the candidate');
-        else eq(P, label + ' corner', g.corner, endSeg.corner);
+      // corners: compared at the same place — the candidate may run the other way, so its start may be our end
+      const ptOf = (id) => { const n = cNodes.find(k => k.id === id); return n ? mv(G.nodeAt(n, cs.base)) : null; };
+      const cs0 = ptOf(c.from), ce0 = ptOf(c.to);
+      const here = { start: { x: rB.pts[rB.start[a]].x, y: rB.pts[rB.start[a]].y }, end: { x: rB.pts[rB.start[b]].x, y: rB.pts[rB.start[b]].y } };
+      const near2 = (p, q) => p && q && Math.hypot(p.x - q.x, p.y - q.y) <= Math.max(tol, 0.01);
+      for (const side of ['start', 'end']) {
+        const mine = side === 'start' ? g.cornerStart : g.cornerEnd; let theirs = null;
+        if (a === b) theirs = side === 'start' ? c.cornerStart : c.cornerEnd;
+        else if (near2(cs0, here[side])) theirs = c.cornerStart; else if (near2(ce0, here[side])) theirs = c.cornerEnd;
+        if (theirs == null) add(P, label + ' ' + side, false, 'the candidate segment does not start or end at this point');
+        else eq(P, label + ' corner at its ' + side, mine, theirs);
       }
     }
   }

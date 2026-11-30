@@ -26,8 +26,8 @@ Decisions still to be made before a public release. Each one lists what the
    formats such as SVG use y downward.
 3. **Handles.** Draft stores handles relative to the node. Alternative:
    absolute coordinates.
-4. **Corner types.** Draft has `sharp`, `bevel`, `square` and `mirror`, stated at
-   the end of each segment. The exact geometry of each one still has to be
+4. **Corner types.** Draft has `sharp`, `bevel`, `square` and `mirror`, stated by
+   each segment for its own two ends. The exact geometry of each one still has to be
    written down and drawn, and other corner types in common use surveyed.
 5. **Outline: sewing line or cutting line?** Draft allows both through
    `outlineIs`, default `sewLine`. A single mandatory choice would be simpler

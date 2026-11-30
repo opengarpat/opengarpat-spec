@@ -106,13 +106,19 @@ The outline is one closed path:
 
 - `nodes` has at least 3 nodes. The path runs from each node to the next and
   from the last node back to the first.
-- Nodes SHOULD be listed **counter-clockwise** (with y upward). Everything that
-  refers to "the direction of the outline" (notch distances, segments, seams)
-  follows the order of the nodes.
-- A writer converting from a source whose points run **clockwise** reverses the
-  order of the nodes, swaps `in` and `out` of each node, reverses the control
-  points and knots of each spline, and changes the sign of every distance
-  measured along the outline.
+- Nodes MAY be listed **clockwise or counter-clockwise**: different programs
+  number their points differently, and a file keeps the order of its source.
+  A reader MUST accept both. The direction of a given outline is found from
+  the sign of its area.
+- Everything that refers to "the direction of the outline" (notch distances,
+  segments, seams) follows the order of the nodes of that outline, whichever
+  way it runs. Everything that refers to a side ("outside", "into the piece")
+  is geometric and does not depend on the order.
+- A program that needs one particular direction reverses a piece by reversing
+  the order of the nodes, swapping `in` and `out` of each node, reversing the
+  control points and knots of each spline, swapping `from`/`to` and
+  `cornerStart`/`cornerEnd` of each segment and of each seam side, and
+  changing the sign of every distance measured along the outline.
 - The outline MUST NOT cross itself.
 
 ### 8.2 Nodes
@@ -191,7 +197,8 @@ all stated per segment.
   { "id": "side",   "from": "n2", "to": "n3", "kind": "seam", "allowance": 10 },
   { "id": "top",    "from": "n3", "to": "n4", "kind": "seam", "allowance": 10 },
   { "id": "centre", "from": "n4", "to": "n1", "kind": "fold" },
-  { "id": "bottom", "from": "n1", "to": "n2", "kind": "hem",  "allowance": 20, "folds": 2 }
+  { "id": "bottom", "from": "n1", "to": "n2", "kind": "hem",  "allowance": 20, "folds": 2,
+    "cornerStart": "mirror", "cornerEnd": "mirror" }
 ]
 ```
 
@@ -203,7 +210,7 @@ all stated per segment.
 | `kind` | string | no | `"seam"` (default), `"hem"`, `"fold"` or `"raw"` (below) |
 | `allowance` | number ≥ 0 | no | Width added outside the sewing line, in mm. For a hem, the depth of one turn. Default: `seamAllowance.default`, or 0 |
 | `folds` | integer ≥ 1 | no | Hems only: how many times the edge is turned (default 1). The fabric added is `allowance × folds` |
-| `corner` | string | no | How the allowance is finished at the **end** of this segment, where it meets the next one (below) |
+| `cornerStart`, `cornerEnd` | string | no | How the allowance of this segment is finished at its first and at its last node (below) |
 
 Kinds:
 
@@ -216,9 +223,12 @@ Kinds:
 - `"raw"`: the edge is cut exactly on the outline and gets no allowance
   (bound, overlocked or left raw).
 
-Corners (`corner`):
+Corners (`cornerStart`, `cornerEnd`). Each segment states how its own allowance
+ends at each of its two ends, so the meaning does not depend on the direction
+of the outline:
 
-- `"sharp"` (default): the two allowance lines are extended until they meet.
+- `"sharp"` (default): the allowance line is extended until it meets the
+  allowance line of the neighbouring segment.
 - `"bevel"`: as `"sharp"`, with the point cut off.
 - `"square"`: each allowance ends perpendicular to its own edge.
 - `"mirror"`: the end of the allowance mirrors the outline across this
@@ -280,7 +290,7 @@ A notch is a mark on the outline.
 | `shape` | string | no | `"slit"` (default), `"v"`, `"t"`, `"u"`, `"box"` |
 | `depth` | number | no | Depth into the piece, mm (default 5) |
 | `width` | number | no | Width at the outline, for shapes that have one, mm |
-| `angle` | number | no | Rotation away from perpendicular to the outline, degrees (default 0) |
+| `angle` | number | no | Rotation away from perpendicular to the outline, degrees, counter-clockwise (default 0) |
 | `at` | object | yes | Where the notch is (below) |
 
 Position (`at`):

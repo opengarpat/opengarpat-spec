@@ -30,7 +30,7 @@
         "to": [50, 80]
       },
       "segments": [
-        { "id": "bottom", "from": "n1", "to": "n2", "kind": "hem", "allowance": 20, "folds": 1, "corner": "mirror" },
+        { "id": "bottom", "from": "n1", "to": "n2", "kind": "hem", "allowance": 20, "folds": 1, "cornerStart": "mirror", "cornerEnd": "mirror" },
         { "id": "right", "from": "n2", "to": "n3" },
         { "id": "top", "from": "n3", "to": "n4" },
         { "id": "left", "from": "n4", "to": "n1" }
