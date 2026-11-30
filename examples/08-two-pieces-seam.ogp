@@ -5,31 +5,11 @@
     "name": "08 Two pieces joined by a seam, two size sets"
   },
   "sizeSets": [
-    {
-      "id": "body",
-      "name": "Body",
-      "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
-      "base": "M"
-    },
-    {
-      "id": "trim",
-      "name": "Trim",
-      "sizes": [
-        "ONE"
-      ],
-      "base": "ONE"
-    }
+    { "id": "body", "name": "Body", "sizes": [ "S", "M", "L" ], "base": "M" },
+    { "id": "trim", "name": "Trim", "sizes": [ "ONE" ], "base": "ONE" }
   ],
   "materials": [
-    {
-      "id": "m1",
-      "name": "Main fabric",
-      "color": "#3366cc"
-    }
+    { "id": "m1", "name": "Main fabric", "color": "#3366cc" }
   ],
   "pieces": [
     {
@@ -46,7 +26,13 @@
           { "id": "n3", "x": 100, "y": 100, "grade": { "S": [ -5, 0 ], "L": [ 5, 0 ] } },
           { "id": "n4", "x": 0, "y": 100 }
         ]
-      }
+      },
+      "segments": [
+        { "id": "bottom", "from": "n1", "to": "n2", "kind": "hem", "allowance": 20 },
+        { "id": "side", "from": "n2", "to": "n3", "allowance": 10 },
+        { "id": "top", "from": "n3", "to": "n4", "allowance": 10 },
+        { "id": "centre", "from": "n4", "to": "n1", "allowance": 10 }
+      ]
     },
     {
       "id": "band",
@@ -69,8 +55,7 @@
       "id": "s1",
       "a": {
         "piece": "front",
-        "from": "n3",
-        "to": "n4"
+        "segment": "top"
       },
       "b": {
         "piece": "band",

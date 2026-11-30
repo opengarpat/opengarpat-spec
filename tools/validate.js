@@ -76,6 +76,7 @@ function checkRules(doc, errs, warns) {
   const mats = unique((doc.materials || []).map(m => m.id), 'material', 'materials', errs);
   unique((doc.pieces || []).map(p => p.id), 'piece', 'pieces', errs);
   const pieceNodes = new Map();
+  const pieceSegs = new Map();
 
   (doc.pieces || []).forEach((p, i) => {
     const w = 'pieces[' + i + '] (' + p.id + ')';
@@ -92,8 +93,30 @@ function checkRules(doc, errs, warns) {
     }
     const checkGrade = (g, where) => { if (g && sizes) Object.keys(g).forEach(s => { if (!sizes.has(s)) errs.push(where + ': size "' + s + '" is not in size set "' + p.sizeSet + '"'); }); };
     nodes.forEach(n => { checkGrade(n.grade, w + ' node ' + n.id + ' grade'); checkGrade(n.gradeHandles, w + ' node ' + n.id + ' gradeHandles'); });
-    const sa = p.seamAllowance;
-    if (sa && sa.edges) sa.edges.forEach((e, k) => { ['from', 'to'].forEach(f => { if (!ids.has(e[f])) errs.push(w + '.seamAllowance.edges[' + k + ']: unknown node "' + e[f] + '"'); }); });
+    // segments: known nodes, and together they cover the outline once, in order
+    const segs = p.segments || [];
+    const segIds = unique(segs.map(g => g.id), 'segment', w + '.segments', errs);
+    pieceSegs.set(p.id, segIds);
+    if (segs.length) {
+      const order = nodes.map(n => n.id); const N = order.length; let okNodes = true; let total = 0;
+      segs.forEach((g, k) => {
+        const wg = w + ' segment ' + g.id;
+        ['from', 'to'].forEach(f => { if (!ids.has(g[f])) { errs.push(wg + ': unknown node "' + g[f] + '"'); okNodes = false; } });
+        if (g.folds != null && (g.kind || 'seam') !== 'hem') errs.push(wg + ': "folds" is only for kind "hem"');
+        if (g.kind === 'fold' && g.allowance) errs.push(wg + ': kind "fold" has no allowance');
+        if (!okNodes) return;
+        const a = order.indexOf(g.from), b = order.indexOf(g.to);
+        total += (b - a + N) % N || N;
+        const next = segs[(k + 1) % segs.length];
+        if (next.from !== g.to) errs.push(wg + ': ends at "' + g.to + '" but the next segment starts at "' + next.from + '"');
+        if (g.kind === 'fold') {
+          let straight = true;
+          for (let i = a; i !== b; i = (i + 1) % N) { if (nodes[i].out || nodes[(i + 1) % N].in) straight = false; }
+          if (!straight) errs.push(wg + ': kind "fold" must be a straight line');
+        }
+      });
+      if (okNodes && total !== N) errs.push(w + ': segments do not cover the outline exactly once');
+    }
     unique((p.notches || []).map(n => n.id), 'notch', w + '.notches', errs);
     (p.notches || []).forEach(n => {
       const at = n.at || {}; const wn = w + ' notch ' + n.id;
@@ -117,6 +140,8 @@ function checkRules(doc, errs, warns) {
     ['a', 'b'].forEach(side => {
       const q = s[side] || {}; const ids = pieceNodes.get(q.piece); const w = 'seam ' + s.id + ' side ' + side;
       if (!ids) { errs.push(w + ': unknown piece "' + q.piece + '"'); return; }
+      if (q.segment != null) { if (!(pieceSegs.get(q.piece) || new Set()).has(q.segment)) errs.push(w + ': unknown segment "' + q.segment + '"'); return; }
+      if (q.from == null || q.to == null) { errs.push(w + ': needs "segment" or "from" and "to"'); return; }
       ['from', 'to'].forEach(f => { if (!ids.has(q[f])) errs.push(w + ': unknown node "' + q[f] + '"'); });
     });
   });

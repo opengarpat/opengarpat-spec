@@ -1,0 +1,32 @@
+{
+  "opengarpat": "0.1",
+  "unit": "mm",
+  "style": {
+    "name": "09 Square: hem turned twice, fold of the fabric, raw edge and seam"
+  },
+  "sizeSets": [
+    { "id": "main", "sizes": [ "M" ], "base": "M" }
+  ],
+  "pieces": [
+    {
+      "id": "p1",
+      "name": "SQUARE",
+      "sizeSet": "main",
+      "quantity": 1,
+      "outline": {
+        "nodes": [
+          { "id": "n1", "x": 0, "y": 0 },
+          { "id": "n2", "x": 100, "y": 0 },
+          { "id": "n3", "x": 100, "y": 100 },
+          { "id": "n4", "x": 0, "y": 100 }
+        ]
+      },
+      "segments": [
+        { "id": "bottom", "name": "hem", "from": "n1", "to": "n2", "kind": "hem", "allowance": 15, "folds": 2, "corner": "mirror" },
+        { "id": "right", "name": "side seam", "from": "n2", "to": "n3", "kind": "seam", "allowance": 10, "corner": "square" },
+        { "id": "top", "name": "neck", "from": "n3", "to": "n4", "kind": "raw" },
+        { "id": "left", "name": "centre front", "from": "n4", "to": "n1", "kind": "fold" }
+      ]
+    }
+  ]
+}

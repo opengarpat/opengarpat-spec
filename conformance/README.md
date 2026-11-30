@@ -22,9 +22,10 @@ recognise:
 | 03 | The same square with one curved side, known handles |
 | 04 | The same square graded 5 mm per size on one side, 4 sizes |
 | 05 | The same square with a 15 mm button in the centre |
-| 06 | The same square with 10 mm seam allowance, 20 mm hem and grain line |
+| 06 | The same square divided into 4 segments: three seams with 10 mm allowance, one 20 mm hem; grain line |
 | 07 | Graded square with a fixed notch and a proportional notch |
 | 08 | Two pieces, two size sets, one seam |
+| 09 | Square with the four kinds of segment: hem turned twice, seam, raw edge, fold of the fabric |
 | … | drill hole, buttonhole, internal line, dart, fold, text, mirrored pair, per-size notch |
 | 90–100 | Complete real styles combining everything |
 

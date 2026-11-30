@@ -2,16 +2,10 @@
   "opengarpat": "0.1",
   "unit": "mm",
   "style": {
-    "name": "06 Square with 10 mm allowance and 20 mm hem"
+    "name": "06 Square: three seams with 10 mm allowance and a 20 mm hem turned once"
   },
   "sizeSets": [
-    {
-      "id": "main",
-      "sizes": [
-        "M"
-      ],
-      "base": "M"
-    }
+    { "id": "main", "sizes": [ "M" ], "base": "M" }
   ],
   "pieces": [
     {
@@ -29,19 +23,18 @@
       },
       "outlineIs": "sewLine",
       "seamAllowance": {
-        "default": 10,
-        "edges": [
-          {
-            "from": "n1",
-            "to": "n2",
-            "width": 20
-          }
-        ]
+        "default": 10
       },
       "grain": {
         "from": [50, 20],
         "to": [50, 80]
-      }
+      },
+      "segments": [
+        { "id": "bottom", "from": "n1", "to": "n2", "kind": "hem", "allowance": 20, "folds": 1, "corner": "mirror" },
+        { "id": "right", "from": "n2", "to": "n3" },
+        { "id": "top", "from": "n3", "to": "n4" },
+        { "id": "left", "from": "n4", "to": "n1" }
+      ]
     }
   ]
 }

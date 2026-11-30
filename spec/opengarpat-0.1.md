@@ -91,7 +91,8 @@ A style with no grading has one size set with a single size.
 | `grain` | object | no | Grain line (8.4) |
 | `outline` | object | yes | The cut line or the sewing line (8.1) |
 | `outlineIs` | string | no | `"sewLine"` (default) or `"cutLine"` (8.3) |
-| `seamAllowance` | object | no | Seam allowance (8.3) |
+| `segments` | array | no | Division of the outline into edges, with seam allowance and hems (8.3) |
+| `seamAllowance` | object | no | Default seam allowance (8.3) |
 | `notches` | array | no | Notches on the outline (section 9) |
 | `internals` | array | no | Marks inside the piece (section 10) |
 
@@ -128,26 +129,66 @@ The segment from node A to the next node B is:
 Other curve types (arcs, splines) MUST be converted to cubic Bézier by the
 writer.
 
-### 8.3 Seam allowance
+### 8.3 Segments, seam allowance and hems
 
-`outlineIs` says what the outline represents:
-
-- `"sewLine"`: the outline is the stitching line and the cut line is obtained
-  by offsetting it outward by the seam allowance.
-- `"cutLine"`: the outline is the cut line; `seamAllowance`, when present,
-  tells how far inside the stitching line runs.
+The outline of a piece is divided into **segments**. A segment is a stretch of
+the outline, from one node to another, that is treated as one edge of the
+garment: it is sewn to another edge, turned up as a hem, placed on the fold of
+the fabric or left as it is. Seam allowance, hems and seams (section 11) are
+all stated per segment.
 
 ```json
-"seamAllowance": {
-  "default": 10,
-  "edges": [ { "from": "n1", "to": "n2", "width": 20 } ]
-}
+"segments": [
+  { "id": "side",   "from": "n2", "to": "n3", "kind": "seam", "allowance": 10 },
+  { "id": "top",    "from": "n3", "to": "n4", "kind": "seam", "allowance": 10 },
+  { "id": "centre", "from": "n4", "to": "n1", "kind": "fold" },
+  { "id": "bottom", "from": "n1", "to": "n2", "kind": "hem",  "allowance": 20, "folds": 2 }
+]
 ```
 
-- `default`: width for every segment not listed in `edges`.
-- `edges`: each entry covers the outline from node `from` to node `to`, in the
-  direction of the outline, with one `width`. Entries MUST NOT overlap.
-- How corners of the allowance are finished is not defined in 0.1.
+| Member | Type | Required | Meaning |
+|---|---|---|---|
+| `id` | string | yes | Unique inside the piece |
+| `name` | string | no | Label for people ("side seam", "armhole") |
+| `from`, `to` | string | yes | Node ids; the segment runs from `from` to `to` in the direction of the outline. `from` equal to `to` means the whole outline |
+| `kind` | string | no | `"seam"` (default), `"hem"`, `"fold"` or `"raw"` (below) |
+| `allowance` | number ≥ 0 | no | Width added outside the sewing line, in mm. For a hem, the depth of one turn. Default: `seamAllowance.default`, or 0 |
+| `folds` | integer ≥ 1 | no | Hems only: how many times the edge is turned (default 1). The fabric added is `allowance × folds` |
+| `corner` | string | no | How the allowance is finished at the **end** of this segment, where it meets the next one (below) |
+
+Kinds:
+
+- `"seam"`: the edge is sewn to another edge. `allowance` is the seam
+  allowance.
+- `"hem"`: the edge is turned to the inside of the garment and stitched.
+- `"fold"`: the edge lies on the fold of the fabric. It has no allowance; the
+  cut piece is the outline mirrored across this segment, which MUST be a
+  straight line.
+- `"raw"`: the edge is cut exactly on the outline and gets no allowance
+  (bound, overlocked or left raw).
+
+Corners (`corner`):
+
+- `"sharp"` (default): the two allowance lines are extended until they meet.
+- `"bevel"`: as `"sharp"`, with the point cut off.
+- `"square"`: each allowance ends perpendicular to its own edge.
+- `"mirror"`: the end of the allowance mirrors the outline across this
+  segment's sewing line, so that it matches the piece when turned (used on
+  hems).
+
+Rules:
+
+- When `segments` is present it MUST cover the whole outline: listed in the
+  order of the outline, each segment starting at the node where the previous
+  one ends, the last one ending where the first one starts.
+- A piece without `segments` is a single segment of kind `"seam"` with the
+  default allowance.
+- `"seamAllowance": { "default": 10 }` gives the allowance of segments that do
+  not state their own.
+- `outlineIs` says what the outline represents: `"sewLine"` (default; the cut
+  line is the outline plus the allowances) or `"cutLine"` (the outline already
+  includes the allowances, which then tell how far inside the sewing line
+  runs).
 
 ### 8.4 Grain line
 
@@ -231,23 +272,25 @@ Each entry of `internals` has an `id`, unique inside the piece, and a `type`:
 ## 11. Seams
 
 A seam joins a stretch of one outline to a stretch of another (or of the same
-piece):
+piece). Each side is either a whole segment or a stretch between two nodes:
 
 ```json
 {
   "id": "s1",
-  "a": { "piece": "front", "from": "n2", "to": "n3" },
-  "b": { "piece": "back",  "from": "n5", "to": "n4" },
+  "a": { "piece": "front", "segment": "side" },
+  "b": { "piece": "back",  "from": "n5", "to": "n4", "reversed": true },
   "type": "plain"
 }
 ```
 
-- Each side runs along the outline of `piece` from node `from` to node `to`,
-  in the direction of the outline. To state that the stretch is matched in the
-  opposite direction, set `"reversed": true` on that side.
-- The start of side `a` is sewn to the start of side `b`.
+- A side has `piece` and either `segment` (a segment id of that piece) or
+  `from` and `to` (node ids, running in the direction of the outline).
+- The start of side `a` is sewn to the start of side `b`. To match a side from
+  its end to its start, set `"reversed": true` on it.
 - `type` is free text in 0.1 (`"plain"`, `"overlock"`, …).
 - The two sides MAY have different lengths (ease, gathering).
+- A segment of kind `"hem"`, `"fold"` or `"raw"` SHOULD NOT take part in a
+  seam.
 
 ## 12. Extensions
 

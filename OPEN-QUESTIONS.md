@@ -26,22 +26,26 @@ Decisions still to be made before a public release. Each one lists what the
    formats such as SVG use y downward.
 3. **Handles.** Draft stores handles relative to the node. Alternative:
    absolute coordinates.
-4. **Seam allowance corners.** Not defined in 0.1 (mitre, square, mirrored…).
+4. **Corner types.** Draft has `sharp`, `bevel`, `square` and `mirror`, stated at
+   the end of each segment. The exact geometry of each one still has to be
+   written down and drawn, and other corner types in common use surveyed.
 5. **Outline: sewing line or cutting line?** Draft allows both through
    `outlineIs`, default `sewLine`. A single mandatory choice would be simpler
    for readers.
 6. **Notch position** is measured along the outline. Should a notch also be
    allowed at a parameter of a segment (0–1)?
 7. **Grading of internal lines and of handles** is minimal in 0.1.
-8. **Darts and pleats** are internal lines with a `purpose`. They may need
+8. **Internal seams** (a seam line drawn inside a piece instead of on its
+   outline) and segments on internal lines are not covered yet.
+9. **Darts and pleats** are internal lines with a `purpose`. They may need
    their own element.
-9. **Measurements and size charts** (body measurements per size) are out of
+10. **Measurements and size charts** (body measurements per size) are out of
    0.1.
-10. **Features of industrial CAD systems** still to be surveyed, so the format
+11. **Features of industrial CAD systems** still to be surveyed, so the format
     does not miss anything in common use: grade rule libraries, stripe and
     plaid matching points, shrinkage per material, piece categories, annotation
     rules, seam corner types, mirrored and half pieces.
-11. **Markers** (nesting results) are out of scope for 0.1. A companion format
+12. **Markers** (nesting results) are out of scope for 0.1. A companion format
     may come later.
 
 ## Not verified yet
