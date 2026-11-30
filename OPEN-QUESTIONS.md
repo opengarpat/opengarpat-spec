@@ -54,3 +54,7 @@ Decisions still to be made before a public release. Each one lists what the
   (`tools/validate.js`), which implements the subset of JSON Schema the schema
   uses. It has not been run through an independent JSON Schema validator.
 - No program reads or writes this format yet.
+- The comparator was tested on the examples only: each file against itself,
+  against a disguised equivalent (moved, renamed ids, different first node, a
+  curve split in two) and against files with planted errors. It has not been
+  used on the output of a real converter.

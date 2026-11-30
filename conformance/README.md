@@ -1,6 +1,7 @@
 # Conformance and the reference set
 
-Status: plan. The files in `examples/` are the first entries of the set.
+Status: the tools exist; the set is incomplete. The files in `examples/` are
+its first entries.
 
 ## The reference set
 
@@ -47,10 +48,14 @@ licence builds the converter for the program they use, with their own files.
    (30, 100, 15) are easy to locate. An AI assistant can do most of this step
    when given the pairs.
 4. **Write the reader** and convert every file of the set.
-5. **Validate.** Compare each result with the reference file. Fix what differs
-   and repeat until the difference is zero.
+5. **Validate and compare.** Run `tools/validate.js` on each result, then
+   `tools/compare.js reference.ogp result.ogp`. Fix what differs and repeat
+   until every file is `EQUIVALENT`.
 6. **Check real styles.** Only after 100 % on the reference set, convert some
    real styles and check a few by hand.
+
+[AI-GUIDE.md](AI-GUIDE.md) is a ready-made brief for steps 3 to 6: hand it to an
+AI assistant together with this repository and the pairs.
 
 ## Limits
 

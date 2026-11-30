@@ -29,7 +29,9 @@ lines, keep grading in a separate file and carry no meaning ("a line on layer
 | [schema/opengarpat-0.1.schema.json](schema/opengarpat-0.1.schema.json) | JSON Schema for a file |
 | [examples/](examples/) | Small files, each one showing a single feature |
 | [conformance/](conformance/README.md) | The reference set and how to build a converter from any other format |
-| [tools/validate.js](tools/validate.js) | Validator (Node.js, no dependencies) |
+| [conformance/AI-GUIDE.md](conformance/AI-GUIDE.md) | Instructions to hand to an AI assistant that will write a converter |
+| [tools/validate.js](tools/validate.js) | Validator: is this a correct file? (Node.js, no dependencies) |
+| [tools/compare.js](tools/compare.js) | Comparator: do two files hold the same pattern? Differences in mm |
 | [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) | Decisions still to be made |
 
 ## Quick look
@@ -65,6 +67,17 @@ node tools/validate.js examples/*.ogp
 
 The validator checks the file against the schema and then checks the rules a
 schema cannot express (references between elements, sizes, geometry).
+
+## Compare two files
+
+```
+node tools/compare.js reference.ogp candidate.ogp
+```
+
+The comparator reports every difference between a candidate file (for example
+the output of a converter) and a reference file, with the deviation in
+millimetres. Ids, the position of each piece and the number of nodes are free;
+shapes, sizes, marks, segments and seams must match within 0.01 mm.
 
 ## License
 
