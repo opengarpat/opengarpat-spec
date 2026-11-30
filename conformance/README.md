@@ -26,7 +26,8 @@ recognise:
 | 07 | Graded square with a fixed notch and a proportional notch |
 | 08 | Two pieces, two size sets, one seam |
 | 09 | Square with the four kinds of segment: hem turned twice, seam, raw edge, fold of the fabric |
-| … | drill hole, buttonhole, internal line, dart, fold, text, mirrored pair, per-size notch |
+| 10 | Graded square with a notch that has its own distance in each size (26, 30 and 35 mm) |
+| … | drill hole, buttonhole, internal line, dart, text, mirrored pair |
 | 90–100 | Complete real styles combining everything |
 
 Because file 02 differs from file 01 only by the notch, the difference between
