@@ -56,7 +56,10 @@ does not publish or host converters for third-party formats. The owner of a
 licence builds the converter for the program they use, with their own files.
 
 1. **Redraw.** In the other program, draw each file of the reference set
-   following its description, and save it in that program's format.
+   and save it in that program's format. The [redraw kit](redraw/README.md)
+   has one sheet per file: a picture, every value to type (points, grading,
+   notches, buttons, allowances…) and a plotter file (`.plt`) with the
+   outline, to import instead of typing the points.
 2. **Pair.** You now have pairs: the same pattern in the other format and in
    OpenGarPat.
 3. **Compare.** Find where each value lives in the other format. Round values
@@ -71,6 +74,14 @@ licence builds the converter for the program they use, with their own files.
 
 [AI-GUIDE.md](AI-GUIDE.md) is a ready-made brief for steps 3 to 6: hand it to an
 AI assistant together with this repository and the pairs.
+
+## Tools
+
+| Tool | Use |
+|---|---|
+| `tools/validate.js` | Is this a correct OpenGarPat file? |
+| `tools/compare.js` | Do two files hold the same pattern? |
+| `tools/redraw.js` | Rebuilds the redraw kit from `examples/` |
 
 ## Limits
 

@@ -20,8 +20,9 @@ Until then you are not done, however good the output looks.
 1. This repository: the specification (`spec/`), the schema (`schema/`), the
    reference files (`examples/`) and the tools (`tools/`).
 2. For each reference file, the **same pattern saved in the source format**.
-   The person drew each one in their program following the description in the
-   reference file's `style.name` and in `conformance/README.md`.
+   The person drew each one in their program following its sheet in
+   `conformance/redraw/README.md`. If they skipped a sheet because their
+   program lacks the feature, leave that file out and say so in the report.
 3. Optionally, real styles in the source format, for the final check.
 
 If item 2 is missing, ask for it before writing any code. Do not try to build

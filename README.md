@@ -30,6 +30,7 @@ lines, keep grading in a separate file and carry no meaning ("a line on layer
 | [examples/](examples/) | Small files, each one showing a single feature |
 | [conformance/](conformance/README.md) | The reference set and how to build a converter from any other format |
 | [conformance/AI-GUIDE.md](conformance/AI-GUIDE.md) | Instructions to hand to an AI assistant that will write a converter |
+| [conformance/redraw/](conformance/redraw/README.md) | Sheets, pictures and plotter files to redraw the reference set in another program |
 | [tools/validate.js](tools/validate.js) | Validator: is this a correct file? (Node.js, no dependencies) |
 | [tools/compare.js](tools/compare.js) | Comparator: do two files hold the same pattern? Differences in mm |
 | [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) | Decisions still to be made |
