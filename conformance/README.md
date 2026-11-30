@@ -1,6 +1,6 @@
 # Conformance and the reference set
 
-Status: the tools exist and `examples/` holds 22 files: 21 single-feature
+Status: the tools exist and `examples/` holds 23 files: 22 single-feature
 files and one complete style. File 90 was written by hand for this set; it is
 not a production pattern.
 
@@ -32,7 +32,7 @@ recognise:
 | 11 | Square with a 3 mm drill hole |
 | 12 | Square with a vertical 20 mm buttonhole |
 | 13 | Square with a straight internal line |
-| 14 | Square with a dart, 20 mm wide and 60 mm long |
+| 14 | Square with a dart, 20 mm wide and 60 mm long, drawn dashed |
 | 15 | Square with a text |
 | 16 | Asymmetric piece cut as a mirrored pair, allowed at 0° and 180° |
 | 17 | Graded square whose button and internal line move with the sizes |
@@ -40,6 +40,7 @@ recognise:
 | 19 | Square with a closed internal sewing line (a pocket with a curved bottom) |
 | 20 | Square with an internal fold line |
 | 21 | Two pieces joined by a seam with ease (110 mm sewn to 100 mm) |
+| 22 | Square with four internal lines, one in each line style |
 | 90 | Complete style: T-shirt with front, back, sleeve and neckband, 4 sizes |
 | 91–99 | More complete styles (not written yet) |
 

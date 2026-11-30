@@ -322,6 +322,14 @@
         },
         "extensions": {
           "type": "object"
+        },
+        "lineStyle": {
+          "enum": [
+            "solid",
+            "dashed",
+            "dotted",
+            "dashDot"
+          ]
         }
       }
     },

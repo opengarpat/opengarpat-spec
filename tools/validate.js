@@ -130,6 +130,7 @@ function checkRules(doc, errs, warns) {
       const wm = w + ' internal ' + m.id;
       const need = { drill: ['x', 'y'], button: ['x', 'y', 'diameter'], buttonhole: ['x', 'y', 'length'], line: ['nodes'], fold: ['from', 'to'], text: ['x', 'y', 'text'] }[m.type] || [];
       need.forEach(k => { if (!(k in m)) errs.push(wm + ': type "' + m.type + '" needs "' + k + '"'); });
+      if (m.lineStyle != null && m.type !== 'line' && m.type !== 'fold') errs.push(wm + ': "lineStyle" is only for types "line" and "fold"');
       checkGrade(m.grade, wm + ' grade');
       if (m.nodes) { unique(m.nodes.map(n => n.id), 'node', wm, errs); m.nodes.forEach(n => checkGrade(n.grade, wm + ' node ' + n.id + ' grade')); }
     });

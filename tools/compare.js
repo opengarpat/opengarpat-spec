@@ -102,6 +102,7 @@ function compare(ref, cand, tol) {
       if (m.nodes) {
         eq(P, label + ' purpose', m.purpose || 'mark', c.purpose || 'mark');
         eq(P, label + ' closed', !!m.closed, !!c.closed);
+        eq(P, label + ' lineStyle', m.lineStyle || 'solid', c.lineStyle || 'solid');
         for (const s of sizes) {
           const dev = G.pathDeviation(G.flatten(m.nodes, s, !!m.closed), G.flatten(c.nodes, s, !!c.closed), shift);
           add(P, label + ' shape size ' + s, dev <= tol, dev <= tol ? '' : 'largest distance ' + dev.toFixed(3) + ' mm', dev);
@@ -109,6 +110,7 @@ function compare(ref, cand, tol) {
       } else if (m.type === 'fold') {
         nearPt(P, label + ' from', { x: m.from[0], y: m.from[1] }, mv({ x: c.from[0], y: c.from[1] }));
         nearPt(P, label + ' to', { x: m.to[0], y: m.to[1] }, mv({ x: c.to[0], y: c.to[1] }));
+        eq(P, label + ' lineStyle', m.lineStyle || 'solid', c.lineStyle || 'solid');
       } else {
         for (const s of sizes) {
           const g1 = (m.grade && m.grade[s]) || [0, 0], g2 = (c.grade && c.grade[s]) || [0, 0];

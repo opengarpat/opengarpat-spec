@@ -1,0 +1,32 @@
+{
+  "opengarpat": "0.1",
+  "unit": "mm",
+  "style": {
+    "name": "22 Square with four internal lines: solid at y 20, dashed at y 40, dotted at y 60, dash-dot at y 80"
+  },
+  "sizeSets": [
+    { "id": "main", "sizes": [ "M" ], "base": "M" }
+  ],
+  "pieces": [
+    {
+      "id": "p1",
+      "name": "SQUARE",
+      "sizeSet": "main",
+      "quantity": 1,
+      "outline": {
+        "nodes": [
+          { "id": "n1", "x": 0, "y": 0 },
+          { "id": "n2", "x": 100, "y": 0 },
+          { "id": "n3", "x": 100, "y": 100 },
+          { "id": "n4", "x": 0, "y": 100 }
+        ]
+      },
+      "internals": [
+        { "id": "l1", "type": "line", "purpose": "mark", "lineStyle": "solid", "nodes": [ { "id": "a", "x": 20, "y": 20 }, { "id": "b", "x": 80, "y": 20 } ] },
+        { "id": "l2", "type": "line", "purpose": "mark", "lineStyle": "dashed", "nodes": [ { "id": "a", "x": 20, "y": 40 }, { "id": "b", "x": 80, "y": 40 } ] },
+        { "id": "l3", "type": "line", "purpose": "mark", "lineStyle": "dotted", "nodes": [ { "id": "a", "x": 20, "y": 60 }, { "id": "b", "x": 80, "y": 60 } ] },
+        { "id": "l4", "type": "line", "purpose": "mark", "lineStyle": "dashDot", "nodes": [ { "id": "a", "x": 20, "y": 80 }, { "id": "b", "x": 80, "y": 80 } ] }
+      ]
+    }
+  ]
+}

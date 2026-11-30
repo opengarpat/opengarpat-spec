@@ -260,12 +260,16 @@ Each entry of `internals` has an `id`, unique inside the piece, and a `type`:
 | `"drill"` | `x`, `y`, `diameter`? | Drill hole |
 | `"button"` | `x`, `y`, `diameter` | Button position |
 | `"buttonhole"` | `x`, `y`, `length`, `angle`? | Buttonhole, centred on x, y |
-| `"line"` | `nodes`, `closed`?, `purpose`? | Internal line, same node rules as 8.2 |
-| `"fold"` | `from`, `to` | Fold line inside the piece: the fabric is folded along it when the garment is made. For an edge placed on the fold of the fabric when cutting, use a segment of kind `"fold"` (8.3) |
+| `"line"` | `nodes`, `closed`?, `purpose`?, `lineStyle`? | Internal line, same node rules as 8.2 |
+| `"fold"` | `from`, `to`, `lineStyle`? | Fold line inside the piece: the fabric is folded along it when the garment is made. For an edge placed on the fold of the fabric when cutting, use a segment of kind `"fold"` (8.3) |
 | `"text"` | `x`, `y`, `text`, `height`?, `angle`? | Annotation |
 
 - `purpose` of a `"line"` is one of `"sew"`, `"cut"`, `"mark"` (default),
   `"dart"`, `"pleat"`.
+- `lineStyle` says how a `"line"` or `"fold"` is drawn: `"solid"` (default),
+  `"dashed"`, `"dotted"` or `"dashDot"`. It is a drawing convention only: the
+  meaning of the line comes from `purpose`, never from its style. Dash lengths
+  are left to the program that draws.
 - Marks with `x`, `y` MAY carry `grade`, with the same meaning as on nodes.
   Nodes of an internal line carry their own `grade`.
 
