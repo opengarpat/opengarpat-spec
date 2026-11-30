@@ -3,7 +3,7 @@
 // 1) checks the file against schema/opengarpat-0.1.schema.json (the subset of
 //    JSON Schema that the schema uses);
 // 2) checks the rules a schema cannot express (references, sizes, geometry).
-// Usage: node tools/validate.js file.json [more.json ...]
+// Usage: node tools/validate.js file.ogp [more.ogp ...]
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -133,7 +133,7 @@ function validate(file) {
 
 if (require.main === module) {
   const files = process.argv.slice(2);
-  if (!files.length) { console.error('usage: node tools/validate.js file.json [more.json ...]'); process.exit(2); }
+  if (!files.length) { console.error('usage: node tools/validate.js file.ogp [more.ogp ...]'); process.exit(2); }
   let bad = 0;
   for (const f of files) {
     const { errs, warns } = validate(f);

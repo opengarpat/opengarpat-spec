@@ -3,7 +3,7 @@
 **Status: private working draft, version 0.1. Nothing here is stable yet.**
 
 OpenGarPat is an open, vendor-neutral file format for garment patterns. One JSON
-file carries the pieces of a style with real curves, grading, notches, internal
+file (extension `.ogp`) carries the pieces of a style with real curves, grading, notches, internal
 marks, seam allowance and the seams that join the pieces, each with an explicit
 meaning.
 
@@ -60,7 +60,7 @@ lines, keep grading in a separate file and carry no meaning ("a line on layer
 ## Validate a file
 
 ```
-node tools/validate.js examples/*.json
+node tools/validate.js examples/*.ogp
 ```
 
 The validator checks the file against the schema and then checks the rules a

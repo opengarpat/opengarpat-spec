@@ -16,7 +16,7 @@ pattern). A file stores the result of the pattern work, not the steps.
 
 - A file is a single JSON document (RFC 8259), encoded in UTF-8 without BOM.
 - The root is an object. Its first member SHOULD be `"opengarpat"`.
-- File extension: not decided (see OPEN-QUESTIONS.md).
+- File extension: **`.ogp`** (Open Garment Pattern).
 - Member names are in English, in `camelCase`.
 - A reader MUST ignore members it does not know. A writer MUST NOT invent
   members outside `extensions` (section 12).

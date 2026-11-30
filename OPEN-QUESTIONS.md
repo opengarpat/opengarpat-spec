@@ -6,7 +6,9 @@ Decisions still to be made before a public release. Each one lists what the
 ## Naming
 
 - **Project name.** Draft uses "OpenGarPat" (Open Garment Pattern).
-- **File extension.** Not chosen. Candidates discussed: `.ogpatx`, `.ogarpa`.
+- **File extension.** Decided: `.ogp`. Note: the acronym OGP is also used by
+  unrelated projects (for example the Open Graph protocol for web pages), so
+  the full name "OpenGarPat" should be used in text and searches.
 - **Domain and trademark.** Not registered, not checked with any trademark
   office.
 
