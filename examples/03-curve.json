@@ -1,0 +1,32 @@
+{
+  "opengarpat": "0.1",
+  "unit": "mm",
+  "style": {
+    "name": "03 Square with one curved side"
+  },
+  "sizeSets": [
+    {
+      "id": "main",
+      "sizes": [
+        "M"
+      ],
+      "base": "M"
+    }
+  ],
+  "pieces": [
+    {
+      "id": "p1",
+      "name": "SQUARE",
+      "sizeSet": "main",
+      "quantity": 1,
+      "outline": {
+        "nodes": [
+          { "id": "n1", "x": 0, "y": 0, "out": [ 30, -20 ] },
+          { "id": "n2", "x": 100, "y": 0, "in": [ -30, -20 ] },
+          { "id": "n3", "x": 100, "y": 100 },
+          { "id": "n4", "x": 0, "y": 100 }
+        ]
+      }
+    }
+  ]
+}

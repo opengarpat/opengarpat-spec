@@ -1,0 +1,279 @@
+# OpenGarPat 0.1 — Specification (working draft)
+
+The key words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119.
+
+## 1. Scope
+
+An OpenGarPat file describes the flat pattern of one garment style: its pieces,
+how each piece changes from size to size, the marks on each piece, the seam
+allowance and which edges are sewn together.
+
+Out of scope for 0.1: markers (nesting layouts), 3D simulation data, fabric
+physics, costing, and parametric construction (formulas that generate the
+pattern). A file stores the result of the pattern work, not the steps.
+
+## 2. File
+
+- A file is a single JSON document (RFC 8259), encoded in UTF-8 without BOM.
+- The root is an object. Its first member SHOULD be `"opengarpat"`.
+- File extension: not decided (see OPEN-QUESTIONS.md).
+- Member names are in English, in `camelCase`.
+- A reader MUST ignore members it does not know. A writer MUST NOT invent
+  members outside `extensions` (section 12).
+
+## 3. Units, axes and numbers
+
+- All lengths are in **millimetres**. `"unit"` MUST be `"mm"`; it exists so a
+  file states its unit explicitly.
+- Coordinates are Cartesian: **x grows to the right, y grows upward**.
+- Angles are in degrees, counter-clockwise, 0° along +x.
+- Numbers SHOULD be written with at most 3 decimal places (1 µm).
+- Each piece has its own coordinate system. The position of one piece relative
+  to another has no meaning.
+
+## 4. Root object
+
+| Member | Type | Required | Meaning |
+|---|---|---|---|
+| `opengarpat` | string | yes | Version of this specification, `"0.1"` |
+| `unit` | string | yes | Always `"mm"` |
+| `style` | object | yes | Identification of the style (section 5) |
+| `sizeSets` | array | yes | One or more size sets (section 6) |
+| `materials` | array | no | Fabrics used by the pieces (section 7) |
+| `pieces` | array | yes | The pattern pieces (section 8) |
+| `seams` | array | no | Edges sewn together (section 11) |
+| `extensions` | object | no | Vendor data (section 12) |
+
+## 5. Style
+
+| Member | Type | Required | Meaning |
+|---|---|---|---|
+| `name` | string | yes | Style name or reference |
+| `description` | string | no | Free text |
+| `created` | string | no | ISO 8601 date-time |
+| `software` | string | no | Program that wrote the file |
+
+## 6. Size sets
+
+A size set is an ordered list of size names and the base size. A file MAY have
+more than one size set, so that pieces of the same style can be graded on
+different size ranges (for example a body in S–XL and a collar in two sizes).
+
+| Member | Type | Required | Meaning |
+|---|---|---|---|
+| `id` | string | yes | Unique among size sets |
+| `name` | string | no | Label for people |
+| `sizes` | array of string | yes | Size names, from smallest to largest, no repeats |
+| `base` | string | yes | The size the geometry is drawn in; MUST be in `sizes` |
+
+A style with no grading has one size set with a single size.
+
+## 7. Materials
+
+| Member | Type | Required | Meaning |
+|---|---|---|---|
+| `id` | string | yes | Unique among materials |
+| `name` | string | yes | Fabric name |
+| `color` | string | no | Display colour, `#rrggbb` |
+
+## 8. Pieces
+
+| Member | Type | Required | Meaning |
+|---|---|---|---|
+| `id` | string | yes | Unique among pieces |
+| `name` | string | yes | Piece name |
+| `sizeSet` | string | yes | `id` of the size set this piece is graded on |
+| `material` | string | no | `id` of a material |
+| `quantity` | integer ≥ 1 | no | How many times the piece is cut per garment (default 1) |
+| `pair` | boolean | no | `true`: each unit of `quantity` is a left/right pair, the second one mirrored (default `false`) |
+| `flipAllowed` | boolean | no | The piece MAY be mirrored when laid on the fabric (default `false`) |
+| `rotations` | array of number | no | Rotations allowed when laid on the fabric, in degrees (default `[0]`) |
+| `grain` | object | no | Grain line (8.4) |
+| `outline` | object | yes | The cut line or the sewing line (8.1) |
+| `outlineIs` | string | no | `"sewLine"` (default) or `"cutLine"` (8.3) |
+| `seamAllowance` | object | no | Seam allowance (8.3) |
+| `notches` | array | no | Notches on the outline (section 9) |
+| `internals` | array | no | Marks inside the piece (section 10) |
+
+### 8.1 Outline
+
+The outline is one closed path:
+
+```json
+"outline": { "nodes": [ … ] }
+```
+
+- `nodes` has at least 3 nodes. The path runs from each node to the next and
+  from the last node back to the first.
+- Nodes SHOULD be listed **counter-clockwise**.
+- The outline MUST NOT cross itself.
+
+### 8.2 Nodes
+
+| Member | Type | Required | Meaning |
+|---|---|---|---|
+| `id` | string | yes | Unique inside the piece |
+| `x`, `y` | number | yes | Position in the base size |
+| `out` | [number, number] | no | Control point leaving this node, **relative to the node** |
+| `in` | [number, number] | no | Control point arriving at this node, **relative to the node** |
+| `corner` | boolean | no | `true`: the node is a corner even if the handles are aligned (default: a node is a corner unless it has both `in` and `out`) |
+| `grade` | object | no | Movement of the node per size (8.5) |
+
+The segment from node A to the next node B is:
+
+- a **straight line** when A has no `out` and B has no `in`;
+- a **cubic Bézier curve** otherwise, with control points `A + A.out` and
+  `B + B.in`. A missing handle counts as `[0, 0]`.
+
+Other curve types (arcs, splines) MUST be converted to cubic Bézier by the
+writer.
+
+### 8.3 Seam allowance
+
+`outlineIs` says what the outline represents:
+
+- `"sewLine"`: the outline is the stitching line and the cut line is obtained
+  by offsetting it outward by the seam allowance.
+- `"cutLine"`: the outline is the cut line; `seamAllowance`, when present,
+  tells how far inside the stitching line runs.
+
+```json
+"seamAllowance": {
+  "default": 10,
+  "edges": [ { "from": "n1", "to": "n2", "width": 20 } ]
+}
+```
+
+- `default`: width for every segment not listed in `edges`.
+- `edges`: each entry covers the outline from node `from` to node `to`, in the
+  direction of the outline, with one `width`. Entries MUST NOT overlap.
+- How corners of the allowance are finished is not defined in 0.1.
+
+### 8.4 Grain line
+
+```json
+"grain": { "from": [50, 20], "to": [50, 80] }
+```
+
+A straight segment in piece coordinates. The direction `from` → `to` is the
+direction of the fabric length (warp).
+
+### 8.5 Grading
+
+Grading is stored on the nodes. `grade` maps a size name to the node's
+**offset from its base-size position**, in millimetres:
+
+```json
+{ "id": "n2", "x": 100, "y": 0, "grade": { "S": [-5, 0], "L": [5, 0], "XL": [10, 0] } }
+```
+
+- The position of the node in size `s` is `(x + grade[s][0], y + grade[s][1])`.
+- Offsets are absolute from the base size, **not** steps between neighbouring
+  sizes. `"XL": [10, 0]` above means 10 mm from the base, not 10 mm from L.
+- A size missing from `grade` (and the base size, always) has offset `[0, 0]`.
+- Size names in `grade` MUST belong to the piece's size set.
+- Handles keep their relative value in every size unless the node also has
+  `gradeHandles`, with the same shape: `{ "L": { "in": [dx, dy], "out": [dx, dy] } }`,
+  giving the handle value for that size.
+
+To obtain a piece in size `s`, a reader moves every node by its offset and
+rebuilds the segments. Elements positioned by reference to the outline
+(notches, section 9) follow it.
+
+## 9. Notches
+
+A notch is a mark on the outline.
+
+| Member | Type | Required | Meaning |
+|---|---|---|---|
+| `id` | string | yes | Unique inside the piece |
+| `shape` | string | no | `"slit"` (default), `"v"`, `"t"`, `"u"`, `"box"` |
+| `depth` | number | no | Depth into the piece, mm (default 5) |
+| `width` | number | no | Width at the outline, for shapes that have one, mm |
+| `angle` | number | no | Rotation away from perpendicular to the outline, degrees (default 0) |
+| `at` | object | yes | Where the notch is (below) |
+
+Position (`at`):
+
+```json
+"at": { "node": "n1", "distance": 30 }
+```
+
+- `node`: the reference node.
+- `distance`: length measured **along the outline** from the reference node, in
+  the direction of the outline. A negative value measures against it. `0` puts
+  the notch on the node.
+- `mode`: how the notch behaves when the piece is graded:
+  - `"fixed"` (default): the same distance in every size;
+  - `"proportional"`: the distance keeps the same proportion of the length
+    between `node` and `toNode` (`toNode` is then required);
+  - `"perSize"`: the distance of each size is given in `distances`, a map from
+    size name to distance; sizes not listed use `distance`.
+
+## 10. Internal marks
+
+Each entry of `internals` has an `id`, unique inside the piece, and a `type`:
+
+| `type` | Extra members | Meaning |
+|---|---|---|
+| `"drill"` | `x`, `y`, `diameter`? | Drill hole |
+| `"button"` | `x`, `y`, `diameter` | Button position |
+| `"buttonhole"` | `x`, `y`, `length`, `angle`? | Buttonhole, centred on x, y |
+| `"line"` | `nodes`, `closed`?, `purpose`? | Internal line, same node rules as 8.2 |
+| `"fold"` | `from`, `to` | Fold line; the piece is cut on the fold of the fabric |
+| `"text"` | `x`, `y`, `text`, `height`?, `angle`? | Annotation |
+
+- `purpose` of a `"line"` is one of `"sew"`, `"cut"`, `"mark"` (default),
+  `"dart"`, `"pleat"`.
+- Marks with `x`, `y` MAY carry `grade`, with the same meaning as on nodes.
+  Nodes of an internal line carry their own `grade`.
+
+## 11. Seams
+
+A seam joins a stretch of one outline to a stretch of another (or of the same
+piece):
+
+```json
+{
+  "id": "s1",
+  "a": { "piece": "front", "from": "n2", "to": "n3" },
+  "b": { "piece": "back",  "from": "n5", "to": "n4" },
+  "type": "plain"
+}
+```
+
+- Each side runs along the outline of `piece` from node `from` to node `to`,
+  in the direction of the outline. To state that the stretch is matched in the
+  opposite direction, set `"reversed": true` on that side.
+- The start of side `a` is sewn to the start of side `b`.
+- `type` is free text in 0.1 (`"plain"`, `"overlock"`, …).
+- The two sides MAY have different lengths (ease, gathering).
+
+## 12. Extensions
+
+```json
+"extensions": { "com.example.cad": { "anything": true } }
+```
+
+- `extensions` MAY appear on the root, on a piece, on a node, on a notch, on
+  an internal mark and on a seam.
+- Each key is a name controlled by whoever defines it, in reverse domain form.
+- An extension MUST NOT change the meaning of standard members. A file MUST
+  remain correct when every `extensions` object is removed.
+- A reader SHOULD keep the extensions it does not understand when it writes
+  the file back.
+
+## 13. Conformance
+
+- A **file** conforms when it passes the JSON Schema of this version and the
+  rules in this document.
+- A **reader** conforms when it loads every file of the reference set
+  (see `conformance/`) and reports the expected values.
+- A **writer** conforms when the files it writes conform and, for the reference
+  set, a load-then-save round trip yields the same values within 0.01 mm.
+
+## 14. Versioning
+
+`opengarpat` is `"major.minor"`. A minor version only adds optional members. A
+reader of version `x.y` MUST accept any file `x.z`, ignoring what it does not
+know. A change that breaks older readers increments the major number.

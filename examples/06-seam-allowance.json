@@ -1,0 +1,47 @@
+{
+  "opengarpat": "0.1",
+  "unit": "mm",
+  "style": {
+    "name": "06 Square with 10 mm allowance and 20 mm hem"
+  },
+  "sizeSets": [
+    {
+      "id": "main",
+      "sizes": [
+        "M"
+      ],
+      "base": "M"
+    }
+  ],
+  "pieces": [
+    {
+      "id": "p1",
+      "name": "SQUARE",
+      "sizeSet": "main",
+      "quantity": 1,
+      "outline": {
+        "nodes": [
+          { "id": "n1", "x": 0, "y": 0 },
+          { "id": "n2", "x": 100, "y": 0 },
+          { "id": "n3", "x": 100, "y": 100 },
+          { "id": "n4", "x": 0, "y": 100 }
+        ]
+      },
+      "outlineIs": "sewLine",
+      "seamAllowance": {
+        "default": 10,
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "width": 20
+          }
+        ]
+      },
+      "grain": {
+        "from": [50, 20],
+        "to": [50, 80]
+      }
+    }
+  ]
+}

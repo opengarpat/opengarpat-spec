@@ -1,0 +1,35 @@
+{
+  "opengarpat": "0.1",
+  "unit": "mm",
+  "style": {
+    "name": "04 Square graded 5 mm per size on the right side"
+  },
+  "sizeSets": [
+    {
+      "id": "main",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "base": "M"
+    }
+  ],
+  "pieces": [
+    {
+      "id": "p1",
+      "name": "SQUARE",
+      "sizeSet": "main",
+      "quantity": 1,
+      "outline": {
+        "nodes": [
+          { "id": "n1", "x": 0, "y": 0 },
+          { "id": "n2", "x": 100, "y": 0, "grade": { "S": [ -5, 0 ], "L": [ 5, 0 ], "XL": [ 10, 0 ] } },
+          { "id": "n3", "x": 100, "y": 100, "grade": { "S": [ -5, 0 ], "L": [ 5, 0 ], "XL": [ 10, 0 ] } },
+          { "id": "n4", "x": 0, "y": 100 }
+        ]
+      }
+    }
+  ]
+}

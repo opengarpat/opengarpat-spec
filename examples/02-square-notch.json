@@ -1,0 +1,43 @@
+{
+  "opengarpat": "0.1",
+  "unit": "mm",
+  "style": {
+    "name": "02 Square with a notch 30 mm from n1"
+  },
+  "sizeSets": [
+    {
+      "id": "main",
+      "sizes": [
+        "M"
+      ],
+      "base": "M"
+    }
+  ],
+  "pieces": [
+    {
+      "id": "p1",
+      "name": "SQUARE",
+      "sizeSet": "main",
+      "quantity": 1,
+      "outline": {
+        "nodes": [
+          { "id": "n1", "x": 0, "y": 0 },
+          { "id": "n2", "x": 100, "y": 0 },
+          { "id": "n3", "x": 100, "y": 100 },
+          { "id": "n4", "x": 0, "y": 100 }
+        ]
+      },
+      "notches": [
+        {
+          "id": "k1",
+          "shape": "slit",
+          "depth": 5,
+          "at": {
+            "node": "n1",
+            "distance": 30
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+# Conformance and the reference set
+
+Status: plan. The files in `examples/` are the first entries of the set.
+
+## The reference set
+
+The reference set is a collection of OpenGarPat files with known values. It
+has two uses:
+
+1. **Proving that a program reads the format correctly.** A program that loads
+   every file and reports the expected values is compatible.
+2. **Building a converter from any other format**, including formats nobody
+   has documented.
+
+Each file tests **one thing only**, with round values that are easy to
+recognise:
+
+| File | Content |
+|---|---|
+| 01 | A 100 × 100 mm square, nothing else |
+| 02 | The same square with a notch 30 mm from a corner |
+| 03 | The same square with one curved side, known handles |
+| 04 | The same square graded 5 mm per size on one side, 4 sizes |
+| 05 | The same square with a 15 mm button in the centre |
+| 06 | The same square with 10 mm seam allowance, 20 mm hem and grain line |
+| 07 | Graded square with a fixed notch and a proportional notch |
+| 08 | Two pieces, two size sets, one seam |
+| … | drill hole, buttonhole, internal line, dart, fold, text, mirrored pair, per-size notch |
+| 90–100 | Complete real styles combining everything |
+
+Because file 02 differs from file 01 only by the notch, the difference between
+the two shows exactly how any format stores a notch.
+
+## Building a converter from another format
+
+This method does not depend on the other program's vendor, and this project
+does not publish or host converters for third-party formats. The owner of a
+licence builds the converter for the program they use, with their own files.
+
+1. **Redraw.** In the other program, draw each file of the reference set
+   following its description, and save it in that program's format.
+2. **Pair.** You now have pairs: the same pattern in the other format and in
+   OpenGarPat.
+3. **Compare.** Find where each value lives in the other format. Round values
+   (30, 100, 15) are easy to locate. An AI assistant can do most of this step
+   when given the pairs.
+4. **Write the reader** and convert every file of the set.
+5. **Validate.** Compare each result with the reference file. Fix what differs
+   and repeat until the difference is zero.
+6. **Check real styles.** Only after 100 % on the reference set, convert some
+   real styles and check a few by hand.
+
+## Limits
+
+- **Protected files.** If the other format is encrypted or the program is
+  protected, do not try to break the protection. Use the program's own export
+  to an exchange format as a bridge.
+- **Licence terms.** Respecting the licence of the other program is the
+  responsibility of whoever builds the converter.
+- **Direction.** Reading a closed format is much easier than writing it. This
+  method promises the way *into* OpenGarPat only.
+- **Versions.** Different versions of a program may write different files; the
+  set should be saved in each main version.
+
+## Tolerance
+
+Positions are compared with a tolerance of 0.01 mm. Names, counts, sizes and
+types must match exactly.

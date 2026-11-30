@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenGarPat 0.1",
+  "type": "object",
+  "required": ["opengarpat", "unit", "style", "sizeSets", "pieces"],
+  "properties": {
+    "opengarpat": { "type": "string", "pattern": "^0\\.[0-9]+$" },
+    "unit": { "const": "mm" },
+    "style": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "created": { "type": "string" },
+        "software": { "type": "string" }
+      }
+    },
+    "sizeSets": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sizeSet" } },
+    "materials": { "type": "array", "items": { "$ref": "#/$defs/material" } },
+    "pieces": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/piece" } },
+    "seams": { "type": "array", "items": { "$ref": "#/$defs/seam" } },
+    "extensions": { "type": "object" }
+  },
+  "$defs": {
+    "id": { "type": "string", "minLength": 1 },
+    "point": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+    "gradeMap": { "type": "object", "additionalProperties": { "$ref": "#/$defs/point" } },
+    "sizeSet": {
+      "type": "object",
+      "required": ["id", "sizes", "base"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "sizes": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "base": { "type": "string", "minLength": 1 }
+      }
+    },
+    "material": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "x", "y"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "in": { "$ref": "#/$defs/point" },
+        "out": { "$ref": "#/$defs/point" },
+        "corner": { "type": "boolean" },
+        "grade": { "$ref": "#/$defs/gradeMap" },
+        "gradeHandles": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": { "in": { "$ref": "#/$defs/point" }, "out": { "$ref": "#/$defs/point" } }
+          }
+        },
+        "extensions": { "type": "object" }
+      }
+    },
+    "edgeRef": {
+      "type": "object",
+      "required": ["from", "to"],
+      "properties": { "from": { "$ref": "#/$defs/id" }, "to": { "$ref": "#/$defs/id" } }
+    },
+    "notch": {
+      "type": "object",
+      "required": ["id", "at"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "shape": { "enum": ["slit", "v", "t", "u", "box"] },
+        "depth": { "type": "number", "minimum": 0 },
+        "width": { "type": "number", "minimum": 0 },
+        "angle": { "type": "number" },
+        "at": {
+          "type": "object",
+          "required": ["node", "distance"],
+          "properties": {
+            "node": { "$ref": "#/$defs/id" },
+            "distance": { "type": "number" },
+            "mode": { "enum": ["fixed", "proportional", "perSize"] },
+            "toNode": { "$ref": "#/$defs/id" },
+            "distances": { "type": "object", "additionalProperties": { "type": "number" } }
+          }
+        },
+        "extensions": { "type": "object" }
+      }
+    },
+    "internal": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "enum": ["drill", "button", "buttonhole", "line", "fold", "text"] },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "diameter": { "type": "number", "minimum": 0 },
+        "length": { "type": "number", "minimum": 0 },
+        "height": { "type": "number", "minimum": 0 },
+        "angle": { "type": "number" },
+        "text": { "type": "string" },
+        "from": { "$ref": "#/$defs/point" },
+        "to": { "$ref": "#/$defs/point" },
+        "nodes": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/node" } },
+        "closed": { "type": "boolean" },
+        "purpose": { "enum": ["sew", "cut", "mark", "dart", "pleat"] },
+        "grade": { "$ref": "#/$defs/gradeMap" },
+        "extensions": { "type": "object" }
+      }
+    },
+    "piece": {
+      "type": "object",
+      "required": ["id", "name", "sizeSet", "outline"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "sizeSet": { "$ref": "#/$defs/id" },
+        "material": { "$ref": "#/$defs/id" },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "pair": { "type": "boolean" },
+        "flipAllowed": { "type": "boolean" },
+        "rotations": { "type": "array", "minItems": 1, "items": { "type": "number" } },
+        "grain": {
+          "type": "object",
+          "required": ["from", "to"],
+          "properties": { "from": { "$ref": "#/$defs/point" }, "to": { "$ref": "#/$defs/point" } }
+        },
+        "outline": {
+          "type": "object",
+          "required": ["nodes"],
+          "properties": { "nodes": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/node" } } }
+        },
+        "outlineIs": { "enum": ["sewLine", "cutLine"] },
+        "seamAllowance": {
+          "type": "object",
+          "properties": {
+            "default": { "type": "number", "minimum": 0 },
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["from", "to", "width"],
+                "properties": {
+                  "from": { "$ref": "#/$defs/id" },
+                  "to": { "$ref": "#/$defs/id" },
+                  "width": { "type": "number", "minimum": 0 }
+                }
+              }
+            }
+          }
+        },
+        "notches": { "type": "array", "items": { "$ref": "#/$defs/notch" } },
+        "internals": { "type": "array", "items": { "$ref": "#/$defs/internal" } },
+        "extensions": { "type": "object" }
+      }
+    },
+    "seamSide": {
+      "type": "object",
+      "required": ["piece", "from", "to"],
+      "properties": {
+        "piece": { "$ref": "#/$defs/id" },
+        "from": { "$ref": "#/$defs/id" },
+        "to": { "$ref": "#/$defs/id" },
+        "reversed": { "type": "boolean" }
+      }
+    },
+    "seam": {
+      "type": "object",
+      "required": ["id", "a", "b"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "a": { "$ref": "#/$defs/seamSide" },
+        "b": { "$ref": "#/$defs/seamSide" },
+        "type": { "type": "string" },
+        "extensions": { "type": "object" }
+      }
+    }
+  }
+}
